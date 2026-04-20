@@ -1,669 +1,599 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>五下数学·长方体和正方体 表面积与体积 练习</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>长方体与正方体 · 闯关练习</title>
 <style>
+:root{--blue:#4a90d9;--green:#27ae60;--red:#e74c3c;--orange:#f39c12;--bg:#f0f4f8;--card:#fff;--text:#2c3e50;--muted:#7f8c8d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Microsoft YaHei',Arial,sans-serif;background:#f0f7ff;color:#333;min-height:100vh}
-.screen{display:none;min-height:100vh;padding:20px}
-.screen.active{display:flex;flex-direction:column;align-items:center}
-#home{background:linear-gradient(135deg,#1a6fc4,#0da8a8);justify-content:center}
-.home-box{background:rgba(255,255,255,0.95);border-radius:20px;padding:40px;max-width:500px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
-.home-box h1{font-size:1.8em;color:#1a6fc4;margin-bottom:8px}
-.home-box p{color:#666;margin-bottom:28px;font-size:1.05em}
-.unit-btn{display:block;width:100%;padding:16px;margin:10px 0;border:none;border-radius:12px;font-size:1.1em;cursor:pointer;font-family:inherit;font-weight:bold;transition:transform .15s,box-shadow .15s}
-.unit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.18)}
-.btn-sa{background:linear-gradient(90deg,#1a6fc4,#2196F3);color:#fff}
-.btn-vol{background:linear-gradient(90deg,#0da8a8,#00bcd4);color:#fff}
-.btn-all{background:linear-gradient(90deg,#7c4dff,#e040fb);color:#fff}
-#knowledge{background:#f0f7ff}
-.kn-card{background:#fff;border-radius:16px;padding:30px;max-width:700px;width:100%;box-shadow:0 4px 20px rgba(0,0,0,0.1);margin:10px}
-.kn-card h2{color:#1a6fc4;font-size:1.3em;margin-bottom:14px;border-bottom:2px solid #e3f0ff;padding-bottom:8px}
-.kn-card .formula{background:#e8f4ff;border-left:4px solid #1a6fc4;padding:12px 16px;border-radius:0 8px 8px 0;font-size:1.1em;margin:10px 0;font-weight:bold;color:#1a3a6c}
-.kn-card ul{padding-left:20px;line-height:2}
-.kn-card .tip{background:#fff9e6;border-left:4px solid #ffc107;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.95em}
-#quiz{background:#f0f7ff}
-.quiz-header{max-width:700px;width:100%;margin-bottom:12px}
-.progress-bar{height:8px;background:#d0e8ff;border-radius:4px;overflow:hidden;margin-bottom:8px}
-.progress-fill{height:100%;background:linear-gradient(90deg,#1a6fc4,#0da8a8);border-radius:4px;transition:width .4s}
-.quiz-meta{display:flex;justify-content:space-between;font-size:.85em;color:#666}
-.quiz-card{background:#fff;border-radius:16px;padding:28px;max-width:700px;width:100%;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
-.quiz-card .type-label{font-size:.82em;background:#e3f0ff;color:#1a6fc4;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:12px}
-.quiz-card .question{font-size:1.2em;line-height:1.7;margin-bottom:20px;color:#222}
-.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.answer-input{flex:1;min-width:140px;padding:12px 16px;border:2px solid #b3d4f5;border-radius:10px;font-size:1.1em;font-family:inherit;outline:none;transition:border .2s}
-.answer-input:focus{border-color:#1a6fc4}
-.submit-btn{padding:12px 24px;background:#1a6fc4;color:#fff;border:none;border-radius:10px;font-size:1em;cursor:pointer;font-family:inherit;font-weight:bold;transition:background .2s}
-.submit-btn:hover{background:#1558a0}
-.no-clue-btn{padding:10px 18px;background:#ff7043;color:#fff;border:none;border-radius:10px;font-size:.95em;cursor:pointer;font-family:inherit;transition:background .2s}
-.no-clue-btn:hover{background:#e64a19}
-.feedback{margin-top:18px;padding:16px;border-radius:10px;display:none}
-.feedback.correct{background:#e8f5e9;border-left:4px solid #4caf50}
-.feedback.wrong{background:#fce4ec;border-left:4px solid #f44336}
-.feedback h3{margin-bottom:8px}
-.solution-steps{margin-top:10px;padding-left:16px}
-.solution-steps li{margin:6px 0;line-height:1.6}
-.diagnosis{margin-top:18px;background:#fff8e1;border:2px solid #ffc107;border-radius:12px;padding:20px;display:none}
-.diagnosis h3{color:#e65100;margin-bottom:14px}
-.diag-question{background:#fff;border-radius:8px;padding:14px;margin:10px 0;border:1px solid #ffe082}
-.diag-question p{margin-bottom:10px;font-weight:bold}
-.diag-options{display:flex;flex-wrap:wrap;gap:8px}
-.diag-opt{padding:8px 16px;border:2px solid #ffc107;border-radius:8px;background:#fff;cursor:pointer;font-size:.95em;font-family:inherit;transition:all .2s}
-.diag-opt:hover{background:#fff9c4}
-.diag-opt.selected-correct{background:#c8e6c9;border-color:#4caf50}
-.diag-opt.selected-wrong{background:#ffcdd2;border-color:#f44336}
-.socratic{margin-top:18px;background:#f3e5f5;border:2px solid #9c27b0;border-radius:12px;padding:20px;display:none}
-.socratic h3{color:#6a1b9a;margin-bottom:14px}
-.soc-bubble{background:#fff;border-radius:10px;padding:14px;margin:10px 0;border-left:4px solid #9c27b0;line-height:1.6}
-.soc-input{width:100%;padding:10px;border:2px solid #ce93d8;border-radius:8px;font-size:1em;font-family:inherit;margin-top:8px;outline:none}
-.soc-input:focus{border-color:#9c27b0}
-.soc-next{margin-top:10px;padding:10px 20px;background:#9c27b0;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-size:.95em}
-.nav-row{display:flex;gap:12px;max-width:700px;width:100%;margin-top:14px;flex-wrap:wrap}
-.nav-btn{flex:1;padding:13px;border:none;border-radius:10px;font-size:1em;cursor:pointer;font-family:inherit;font-weight:bold;min-width:120px}
-.btn-next{background:#4caf50;color:#fff}
-.btn-next:hover{background:#388e3c}
-.btn-kn{background:#fff;border:2px solid #1a6fc4;color:#1a6fc4}
-.btn-skip{background:#fff;border:2px solid #999;color:#666}
-#summary{background:linear-gradient(135deg,#1a6fc4,#0da8a8);justify-content:flex-start;padding-top:40px}
-.sum-card{background:#fff;border-radius:20px;padding:32px;max-width:700px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
-.sum-card h2{text-align:center;color:#1a6fc4;margin-bottom:24px;font-size:1.6em}
-.sum-stat{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
-.sum-label{color:#666;font-size:1em}
-.sum-val{font-weight:bold;font-size:1.1em;color:#333}
-.stars{font-size:1.8em;text-align:center;margin:16px 0}
-.weak-list{background:#fff3e0;border-radius:10px;padding:16px;margin-top:16px}
-.weak-list h4{color:#e65100;margin-bottom:8px}
-.weak-list li{margin:4px 0 4px 16px;color:#555}
-.restart-btn{display:block;width:100%;margin-top:20px;padding:15px;background:linear-gradient(90deg,#1a6fc4,#0da8a8);color:#fff;border:none;border-radius:12px;font-size:1.1em;cursor:pointer;font-family:inherit;font-weight:bold}
-.similar-box{margin-top:18px;background:#e8f5e9;border:2px solid #4caf50;border-radius:12px;padding:20px;display:none}
-.similar-box h3{color:#2e7d32;margin-bottom:12px}
-@media(max-width:500px){
-  .home-box{padding:24px 16px}
-  .quiz-card{padding:20px 16px}
-  .answer-row{flex-direction:column}
-  .submit-btn,.no-clue-btn{width:100%}
+body{font-family:'Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.screen{display:none;min-height:100vh;padding:16px;max-width:700px;margin:0 auto}
+.screen.active{display:block}
+.card{background:var(--card);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+h1{text-align:center;color:var(--blue);font-size:1.6em;margin-bottom:8px}
+h2{color:var(--blue);font-size:1.2em;margin-bottom:8px}
+.btn{display:inline-block;padding:10px 20px;border:none;border-radius:8px;font-size:1em;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#357abd}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:#fff;border:2px solid var(--blue);color:var(--blue)}
+.btn-sm{padding:6px 14px;font-size:.9em}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:500px){.mode-grid{grid-template-columns:1fr}}
+.mode-card{background:var(--card);border-radius:12px;padding:20px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:.2s}
+.mode-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.mode-card .icon{font-size:2.5em;margin-bottom:8px}
+.kn-badge{display:inline-block;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:.8em;margin-bottom:8px}
+.formula-box{background:#e8f4fd;border-left:4px solid var(--blue);padding:10px 14px;margin:8px 0;border-radius:0 8px 8px 0;font-size:1.05em;font-family:monospace}
+.point-list{padding-left:18px}
+.point-list li{margin:4px 0;font-size:.95em}
+.tip-box{background:#fff9e6;border:1px solid #f1c40f;border-radius:8px;padding:10px;margin:8px 0;font-size:.9em}
+.prog-bar-wrap{background:#e0e0e0;border-radius:20px;height:8px;margin:8px 0}
+.prog-bar{background:var(--blue);height:8px;border-radius:20px;transition:.3s}
+.q-text{font-size:1.05em;line-height:1.6;margin:10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:400px){.opts{grid-template-columns:1fr}}
+.opt-btn{background:#f5f7fa;border:2px solid #d0d7e0;border-radius:10px;padding:12px 10px;font-size:.95em;cursor:pointer;text-align:left;transition:.2s;font-family:inherit;width:100%}
+.opt-btn:hover:not([disabled]){border-color:var(--blue);background:#e8f4fd}
+.opt-btn.correct{background:#d5f5e3;border-color:var(--green);color:#1a6e3a}
+.opt-btn.wrong{background:#fde8e8;border-color:var(--red);color:#922b21}
+.opt-btn.reveal{background:#d5f5e3;border-color:var(--green)}
+.feedback{border-radius:8px;padding:12px;margin:10px 0;font-size:.95em}
+.feedback.ok{background:#d5f5e3;border:1px solid var(--green)}
+.feedback.err{background:#fde8e8;border:1px solid var(--red)}
+.steps-area{background:#f8f9fa;border-radius:8px;padding:10px;margin:8px 0;font-size:.9em}
+.steps-area p{margin:3px 0}
+.hint-area{background:#fff9e6;border-radius:8px;padding:10px;margin:8px 0;font-size:.9em}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wb-entry{border-left:4px solid var(--red);background:#fff;border-radius:0 10px 10px 0;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.wb-entry .unit-tag{font-size:.8em;color:var(--muted);margin-bottom:4px}
+.wb-entry .wb-q{font-size:.95em;margin:4px 0}
+.wb-detail{display:none;margin-top:8px;border-top:1px solid #eee;padding-top:8px}
+.wb-detail.open{display:block}
+.wb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mastery-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.mastery-bar-wrap{flex:1;background:#e0e0e0;border-radius:20px;height:12px}
+.mastery-bar{height:12px;border-radius:20px}
+.mastery-pct{width:40px;text-align:right;font-size:.9em;font-weight:bold}
+.fade-in{animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#pdf-area{display:none}
+@media print{
+  body>*{display:none!important}
+  #pdf-area{display:block!important;padding:20px;font-family:sans-serif;font-size:13px}
+  .pdf-entry{page-break-inside:avoid;border-bottom:1px solid #ccc;padding:14px 0;margin:0}
+  .pdf-entry h4{color:#222;margin-bottom:6px}
+  .pdf-opts{list-style:none;padding:0}
+  .pdf-opts li{padding:2px 0}
+  .pdf-steps{background:#f5f5f5;padding:8px;margin-top:6px;border-radius:4px}
 }
 </style>
 </head>
 <body>
 
+<!-- Home -->
 <div id="home" class="screen active">
-  <div class="home-box">
-    <h1>📐 长方体和正方体</h1>
-    <p>五年级下册 · 表面积与体积 · 互动练习</p>
-    <button class="unit-btn btn-sa" onclick="startUnit('sa')">📦 表面积练习（12题型）</button>
-    <button class="unit-btn btn-vol" onclick="startUnit('vol')">🧊 体积练习（19题型）</button>
-    <button class="unit-btn btn-all" onclick="startUnit('all')">🌟 综合全练（31题型）</button>
+  <div style="text-align:center;padding:30px 0 20px">
+    <div style="font-size:3em">📐</div>
+    <h1>长方体与正方体</h1>
+    <p style="color:var(--muted);margin:4px 0 20px">五年级数学 · 表面积与体积</p>
+  </div>
+  <div class="mode-grid">
+    <div class="mode-card" onclick="startMode('sa')">
+      <div class="icon">📦</div>
+      <h3>表面积练习</h3>
+      <p style="font-size:.85em;color:var(--muted);margin-top:4px">6个知识点 · 18题</p>
+    </div>
+    <div class="mode-card" onclick="startMode('vol')">
+      <div class="icon">💧</div>
+      <h3>体积练习</h3>
+      <p style="font-size:.85em;color:var(--muted);margin-top:4px">8个知识点 · 24题</p>
+    </div>
+    <div class="mode-card" onclick="startMode('comp')">
+      <div class="icon">🏆</div>
+      <h3>综合练习</h3>
+      <p style="font-size:.85em;color:var(--muted);margin-top:4px">全部混合 · 42题</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="btn btn-outline btn-sm" onclick="showWrongBook()">📖 错题本 <span id="wb-count"></span></button>
   </div>
 </div>
 
-<div id="knowledge" class="screen">
-  <div id="kn-content" style="max-width:700px;width:100%"></div>
-  <div class="nav-row">
-    <button class="nav-btn btn-kn" onclick="goHome()">🏠 返回首页</button>
-    <button class="nav-btn btn-next" onclick="startQuiz()">开始练习 →</button>
+<!-- Learn -->
+<div id="learn" class="screen">
+  <div class="topbar">
+    <button class="btn btn-outline btn-sm" onclick="goHome()">← 首页</button>
+    <div style="flex:1;text-align:center;font-size:.9em;color:var(--muted)" id="learn-progress"></div>
+    <button class="btn btn-outline btn-sm" onclick="showWrongBook()">错题本</button>
+  </div>
+  <div id="kn-panel" class="card fade-in">
+    <div class="kn-badge" id="kn-badge">知识点1</div>
+    <h2 id="kn-title"></h2>
+    <div id="kn-formulas"></div>
+    <div id="kn-points" style="margin:8px 0"></div>
+    <div id="kn-tips"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn btn-primary" onclick="startQuiz()">开始做题 →</button>
+    </div>
+  </div>
+  <div id="quiz-panel" class="card fade-in" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span id="quiz-unit-label" style="font-size:.85em;color:var(--muted)"></span>
+      <span id="quiz-prob-label" style="font-size:.85em;color:var(--muted)"></span>
+    </div>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="quiz-prog"></div></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="hint-area" id="hint-area" style="display:none"></div>
+    <div class="opts" id="opts"></div>
+    <div id="feedback" style="display:none"></div>
+    <div id="steps-reveal" style="display:none"></div>
+    <div id="quiz-actions" style="display:none;text-align:center;margin-top:10px"></div>
+    <div style="text-align:center;margin-top:6px">
+      <button class="btn btn-outline btn-sm" id="hint-btn" onclick="showHint()" style="display:none">💡 提示</button>
+    </div>
   </div>
 </div>
 
-<div id="quiz" class="screen">
-  <div class="quiz-header">
-    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="quiz-meta">
-      <span id="q-counter">第1题</span>
-      <span id="q-score">✅ 0 正确 &nbsp; ❌ 0 错误</span>
-    </div>
-  </div>
-  <div class="quiz-card">
-    <div class="type-label" id="q-type-label"></div>
-    <div class="question" id="q-text"></div>
-    <div class="answer-row">
-      <input class="answer-input" id="ans-input" type="text" placeholder="输入答案（可含单位）" onkeydown="if(event.key==='Enter')checkAnswer()">
-      <button class="submit-btn" onclick="checkAnswer()">提交</button>
-      <button class="no-clue-btn" onclick="showSocratic()">💭 完全没思路</button>
-    </div>
-    <div class="feedback" id="feedback-box">
-      <h3 id="fb-title"></h3>
-      <p id="fb-msg"></p>
-      <ol class="solution-steps" id="fb-steps"></ol>
-    </div>
-    <div class="diagnosis" id="diag-box"></div>
-    <div class="socratic" id="soc-box"></div>
-    <div class="similar-box" id="similar-box">
-      <h3>🔄 再练一题（同类型）</h3>
-      <div id="similar-q"></div>
-      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-        <input class="answer-input" id="sim-input" type="text" placeholder="输入答案">
-        <button class="submit-btn" onclick="checkSimilar()">提交</button>
-      </div>
-      <div id="sim-feedback" style="margin-top:10px"></div>
-    </div>
-  </div>
-  <div class="nav-row">
-    <button class="nav-btn btn-kn" onclick="showKnowledge()">📚 查看知识点</button>
-    <button class="nav-btn btn-skip" onclick="skipQuestion()">跳过此题</button>
-    <button class="nav-btn btn-next" id="next-btn" onclick="nextQuestion()" style="display:none">下一题 →</button>
-  </div>
-</div>
-
+<!-- Summary -->
 <div id="summary" class="screen">
-  <div class="sum-card">
-    <h2>🎉 练习完成！</h2>
-    <div class="stars" id="sum-stars"></div>
-    <div class="sum-stat"><span class="sum-label">总题数</span><span class="sum-val" id="s-total"></span></div>
-    <div class="sum-stat"><span class="sum-label">一次答对</span><span class="sum-val" id="s-correct"></span></div>
-    <div class="sum-stat"><span class="sum-label">经提示答对</span><span class="sum-val" id="s-hint"></span></div>
-    <div class="sum-stat"><span class="sum-label">使用"没思路"</span><span class="sum-val" id="s-soc"></span></div>
-    <div class="sum-stat"><span class="sum-label">正确率</span><span class="sum-val" id="s-rate"></span></div>
-    <div class="weak-list" id="weak-section" style="display:none">
-      <h4>💪 建议加强练习：</h4>
-      <ul id="weak-list"></ul>
+  <div class="topbar">
+    <button class="btn btn-outline btn-sm" onclick="goHome()">← 首页</button>
+    <h2 style="flex:1;text-align:center;font-size:1.1em">🎯 练习总结</h2>
+  </div>
+  <div class="card fade-in">
+    <div id="summary-overall" style="text-align:center;margin:12px 0"></div>
+    <div id="summary-units"></div>
+    <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-outline" onclick="showWrongBook()">查看错题本</button>
+      <button class="btn btn-primary" onclick="goHome()">再练一次</button>
     </div>
-    <button class="restart-btn" onclick="goHome()">🔄 重新开始</button>
   </div>
 </div>
+
+<!-- Wrong Book -->
+<div id="wrongbook" class="screen">
+  <div class="topbar">
+    <button class="btn btn-outline btn-sm" onclick="backFromWB()">← 返回</button>
+    <h2 style="flex:1;text-align:center;font-size:1.1em">📖 错题本</h2>
+    <button class="btn btn-sm" style="background:var(--red);color:#fff" onclick="exportPDF()">导出PDF</button>
+  </div>
+  <div id="wb-list"></div>
+  <div id="wb-empty" style="display:none;text-align:center;padding:40px;color:var(--muted)">
+    <div style="font-size:3em">🎉</div>
+    <p style="margin-top:8px">还没有错题，继续加油！</p>
+  </div>
+</div>
+
+<div id="pdf-area"></div>
 
 <script>
-function ri(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+// ── Helpers ──────────────────────────────────────────────────────────────────
+const ri = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const $  = id => document.getElementById(id);
 
-// ── Surface Area Knowledge ──
-const SA_KN=[
-  {title:'知识点：长方体表面积',
-   formulas:['S = 2(ab + ah + bh)，a=长，b=宽，h=高'],
-   points:['长方体有6个面，相对的两面完全相同','三对面：上下(ab)、前后(ah)、左右(bh)','展开图有多种，但6个矩形面积不变'],
-   tips:['记住：3对面，各×2，再求和']},
-  {title:'知识点：正方体表面积',
-   formulas:['S = 6a²，a=棱长','已知S求棱长：a = √(S÷6)'],
-   points:['正方体6个面全是正方形','每个面面积=a²'],
-   tips:['6面×a²=S']},
-  {title:'知识点：切割与拼接表面积',
-   formulas:['切1刀 → 新增2个截面','切n刀 → 增加2n个截面','n个正方体排成一排：S = n×6a² - 2(n-1)a²'],
-   points:['切割增加表面积，拼接减少表面积','拼接时每接触一对面，减少2个面的面积'],
-   tips:['切割增面积，拼接减面积']}
-]
-
-// ── Volume Knowledge ──
-const VOL_KN=[
-  {title:'知识点：体积和容积单位',
-   formulas:['1m³=1000dm³，1dm³=1000cm³','1L=1dm³，1mL=1cm³，1L=1000mL'],
-   points:['体积：从外部量占用空间','容积：从内部量能装多少','大→小乘1000；小→大除1000'],
-   tips:['L↔dm³，mL↔cm³，直接换']},
-  {title:'知识点：长方体和正方体体积',
-   formulas:['长方体：V = abh = S底×h','正方体：V = a³','已知V和两棱求第三棱：如h=V÷(ab)'],
-   points:['体积=底面积×高，适用各种形状底面','棱长扩大n倍→体积扩大n³倍'],
-   tips:['正方体：V=棱长³']},
-  {title:'知识点：体积应用',
-   formulas:['排水法：V物=S底×Δh','熔铸：V不变（体积守恒）','剩余：V剩=V大-V挖'],
-   points:['物体入水：底面积×水面上升高度=物体体积','金属熔铸前后体积相等','挖去一块：原体积减去挖去的体积'],
-   tips:['排水法关键：找底面积和Δh']}
-]
-
-// ── Surface Area Problems (12 Types) ──
-const SA_PROBS=[
-  {type:'题型1·长方体表面积基础',kn:0,gen:()=>{
-    const a=ri(8,25),b=ri(4,15),h=ri(3,12),ans=2*(a*b+a*h+b*h)
-    return{q:`长方体长${a}cm，宽${b}cm，高${h}cm，表面积是多少cm²？`,
-      ans:`${ans}`,steps:[`S=2(ab+ah+bh)`,`=2(${a}×${b}+${a}×${h}+${b}×${h})`,`=2(${a*b}+${a*h}+${b*h})`,`=2×${a*b+a*h+b*h}=${ans}cm²`],formula:'S=2(ab+ah+bh)',
-      diag:[{q:'长方体表面积公式是？',opts:['S=2(ab+ah+bh)','S=abh','S=6a²','S=ab'],c:0},
-            {q:`长×宽=${a}×${b}=？`,opts:[`${a*b}`,`${a+b}`,`${a*h}`,`${b*h}`],c:0},
-            {q:`三对面积之和=？`,opts:[`${a*b+a*h+b*h}`,`${2*(a*b+a*h+b*h)}`,`${a*b+a*h}`,`${a+b+h}`],c:0}]}
-  }},
-  {type:'题型2·去面问题（无盖箱）',kn:0,gen:()=>{
-    const a=ri(8,20),b=ri(5,12),h=ri(3,10),full=2*(a*b+a*h+b*h),ans=full-a*b
-    return{q:`做一个无盖长方体箱子（长${a}dm，宽${b}dm，高${h}dm），至少需要多少dm²纸板？`,
-      ans:`${ans}`,steps:[`无盖=全面积-上面`,`全面积=2(${a}×${b}+${a}×${h}+${b}×${h})=${full}dm²`,`上面=${a}×${b}=${a*b}dm²`,`所需=${full}-${a*b}=${ans}dm²`],formula:'去掉面数=全S-去掉的面积',
-      diag:[{q:'无盖箱子需要几个面？',opts:['5个','6个','4个','3个'],c:0},
-            {q:`去掉的上面面积=${a}×${b}=？`,opts:[`${a*b}dm²`,`${a*h}dm²`,`${b*h}dm²`,`${full}dm²`],c:0},
-            {q:`全表面积是多少？`,opts:[`${full}dm²`,`${ans}dm²`,`${full/2}dm²`,`${a*b*h}dm²`],c:0}]}
-  }},
-  {type:'题型3·正方体表面积',kn:1,gen:()=>{
-    const a=ri(3,12),ans=6*a*a
-    return{q:`正方体棱长${a}cm，表面积是多少cm²？`,
-      ans:`${ans}`,steps:[`S=6a²`,`=6×${a}²=6×${a*a}=${ans}cm²`],formula:'S=6a²',
-      diag:[{q:'正方体有几个面？各是什么形状？',opts:['6个正方形','4个正方形','6个长方形','8个面'],c:0},
-            {q:`每个面面积=${a}²=？`,opts:[`${a*a}cm²`,`${a*a*a}cm³`,`${6*a}cm`,`${a}cm²`],c:0},
-            {q:`总面积=6×${a*a}=？`,opts:[`${ans}cm²`,`${a*a*a}cm³`,`${4*a*a}cm²`,`${2*a*a}cm²`],c:0}]}
-  }},
-  {type:'题型4·已知表面积求正方体棱长',kn:1,gen:()=>{
-    const a=ri(3,10),s=6*a*a
-    return{q:`正方体表面积是${s}cm²，棱长是多少cm？`,
-      ans:`${a}`,steps:[`S=6a²→a²=S÷6`,`a²=${s}÷6=${a*a}`,`a=√${a*a}=${a}cm`],formula:'a=√(S÷6)',
-      diag:[{q:'正方体表面积公式是？',opts:['S=6a²','S=2(ab+ah+bh)','S=4a²','S=a³'],c:0},
-            {q:`每个面面积=${s}÷6=？`,opts:[`${a*a}cm²`,`${s}cm²`,`${a}cm²`,`${6*s}cm²`],c:0},
-            {q:`棱长=√${a*a}=？`,opts:[`${a}cm`,`${a*a}cm`,`${s}cm`,`${a/2}cm`],c:0}]}
-  }},
-  {type:'题型5·求长方体各面面积',kn:0,gen:()=>{
-    const a=ri(5,15),b=ri(3,10),h=ri(2,8)
-    return{q:`长方体长${a}cm，宽${b}cm，高${h}cm。求：①上面面积 ②前面面积 ③侧面（左面）面积`,
-      ans:`${a*b},${a*h},${b*h}`,steps:[`①上面(长×宽)=${a}×${b}=${a*b}cm²`,`②前面(长×高)=${a}×${h}=${a*h}cm²`,`③左面(宽×高)=${b}×${h}=${b*h}cm²`],formula:'上下面=ab，前后面=ah，左右面=bh',
-      diag:[{q:'上面由哪两条棱决定？',opts:['长和宽','长和高','宽和高','三条都有'],c:0},
-            {q:`前面(长×高)=${a}×${h}=？`,opts:[`${a*h}cm²`,`${a*b}cm²`,`${b*h}cm²`,`${a+h}cm²`],c:0},
-            {q:`左面(宽×高)=${b}×${h}=？`,opts:[`${b*h}cm²`,`${a*h}cm²`,`${a*b}cm²`,`${b*h*2}cm²`],c:0}]}
-  }},
-  {type:'题型6·两长方体拼接后表面积',kn:2,gen:()=>{
-    const a=ri(4,10),b=ri(3,7),h=ri(2,6)
-    const single=2*(a*b+a*h+b*h),contact=2*b*h,ans=single*2-contact
-    return{q:`两个完全相同的长方体（长${a}cm宽${b}cm高${h}cm），沿长的方向拼成大长方体，表面积是多少cm²？`,
-      ans:`${ans}`,steps:[`每个表面积=${single}cm²`,`沿长拼，接触面=宽×高=${b}×${h}=${b*h}cm²`,`共减少2×${b*h}=${contact}cm²`,`拼后S=${single}×2-${contact}=${ans}cm²`],formula:'S拼=2×S单-2×接触面',
-      diag:[{q:'两长方体拼接共减少几个面？',opts:['2个','1个','4个','0个'],c:0},
-            {q:`接触面(宽×高)=${b}×${h}=？`,opts:[`${b*h}cm²`,`${a*b}cm²`,`${a*h}cm²`,`${b+h}cm²`],c:0},
-            {q:`2个表面积之和=？`,opts:[`${single*2}cm²`,`${single}cm²`,`${ans}cm²`,`${contact}cm²`],c:0}]}
-  }},
-  {type:'题型7·n个正方体排成一排',kn:2,gen:()=>{
-    const a=ri(3,8),n=ri(2,5)
-    const single=6*a*a,ans=single*n-2*(n-1)*a*a
-    return{q:`${n}个棱长${a}cm的正方体排成一排，拼成的长方体表面积是多少cm²？`,
-      ans:`${ans}`,steps:[`每个S=6×${a}²=${single}cm²`,`${n}个总S=${single}×${n}=${single*n}cm²`,`接触处${n-1}对，共减少${2*(n-1)}×${a*a}=${2*(n-1)*a*a}cm²`,`S=${single*n}-${2*(n-1)*a*a}=${ans}cm²`],formula:'S=n×6a²-2(n-1)a²',
-      diag:[{q:`${n}个正方体排成一排，共有几个接触面？`,opts:[`${2*(n-1)}个`,`${n-1}个`,`${n}个`,`${2*n}个`],c:0},
-            {q:`每个接触面面积=${a}²=？`,opts:[`${a*a}cm²`,`${6*a*a}cm²`,`${a}cm²`,`${4*a*a}cm²`],c:0},
-            {q:`减少总面积=${2*(n-1)}×${a*a}=？`,opts:[`${2*(n-1)*a*a}cm²`,`${(n-1)*a*a}cm²`,`${2*n*a*a}cm²`,`${a*a}cm²`],c:0}]}
-  }},
-  {type:'题型8·切割后表面积增加',kn:2,gen:()=>{
-    const a=ri(4,12),b=ri(3,8),h=ri(2,7)
-    const orig=2*(a*b+a*h+b*h),added=2*b*h,ans=orig+added
-    return{q:`长${a}cm宽${b}cm高${h}cm的长方体，沿垂直于长的方向切一刀，两块表面积之和是多少cm²？`,
-      ans:`${ans}`,steps:[`原表面积=${orig}cm²`,`切1刀增加2个截面，每个=宽×高=${b}×${h}=${b*h}cm²`,`增加=2×${b*h}=${added}cm²`,`总表面积=${orig}+${added}=${ans}cm²`],formula:'切1刀增加2×截面面积',
-      diag:[{q:'切一刀后新增几个面？',opts:['2个','1个','4个','0个'],c:0},
-            {q:`截面面积(宽×高)=${b}×${h}=？`,opts:[`${b*h}cm²`,`${a*b}cm²`,`${a*h}cm²`,`${b+h}cm²`],c:0},
-            {q:`原表面积是多少？`,opts:[`${orig}cm²`,`${ans}cm²`,`${orig/2}cm²`,`${orig+b*h}cm²`],c:0}]}
-  }},
-  {type:'题型9·棱长扩大n倍后表面积',kn:1,gen:()=>{
-    const a=ri(2,6),n=ri(2,4)
-    const s1=6*a*a,s2=6*(n*a)*(n*a)
-    return{q:`正方体棱长${a}cm（表面积${s1}cm²），棱长扩大${n}倍后表面积是多少cm²？`,
-      ans:`${s2}`,steps:[`棱长扩大${n}倍→表面积扩大${n}²=${n*n}倍`,`新表面积=${s1}×${n*n}=${s2}cm²`,`验证：6×(${a}×${n})²=6×${a*n*a*n}=${s2}cm² ✓`],formula:'棱长×n→表面积×n²',
-      diag:[{q:'棱长扩大n倍，表面积扩大几倍？',opts:[`n²=${n*n}倍`,`n=${n}倍`,`n³倍`,`2n倍`],c:0},
-            {q:`新棱长=${a}×${n}=？`,opts:[`${a*n}cm`,`${a+n}cm`,`${n}cm`,`${a*n*n}cm`],c:0},
-            {q:`新S=6×${a*n}²=？`,opts:[`${s2}cm²`,`${s1*n}cm²`,`${s1}cm²`,`${6*a*n}cm²`],c:0}]}
-  }},
-  {type:'题型10·包装纸计算',kn:0,gen:()=>{
-    const a=ri(5,15),b=ri(4,10),h=ri(3,8),ans=2*(a*b+a*h+b*h)
-    return{q:`包装一个长${a}cm宽${b}cm高${h}cm的礼品盒（6面全包），需要多少cm²包装纸？（不计浪费）`,
-      ans:`${ans}`,steps:[`S=2(ab+ah+bh)`,`=2(${a}×${b}+${a}×${h}+${b}×${h})`,`=2×${a*b+a*h+b*h}=${ans}cm²`],formula:'S=2(ab+ah+bh)',
-      diag:[{q:'包装完整盒子需算几个面？',opts:['6个面','5个面','4个面','2个面'],c:0},
-            {q:`长×宽=${a}×${b}=？`,opts:[`${a*b}`,`${a+b}`,`${a*h}`,`${b*h}`],c:0},
-            {q:`三对面积之和=？`,opts:[`${a*b+a*h+b*h}`,`${2*(a*b+a*h+b*h)}`,`${a*b+a*h}`,`${a*b}`],c:0}]}
-  }},
-  {type:'题型11·正方体涂色切块',kn:2,gen:()=>{
-    const n=ri(2,4)===2?3:2
-    const t=n===2?8:27
-    return{q:`将正方体6面涂红后，每边平均分${n}份切成${t}个小正方体。有几个小正方体有3个红面？几个有1个红面？`,
-      ans:`8,${n===2?0:6}`,
-      steps:n===2?['共8个小正方体','3个红面：8个（全是顶点）','1个红面：0个（没有中心面）','2个红面：0个','0个红面：0个']:
-        ['共27个小正方体','3个红面：8个（8个顶点）','2个红面：12个（每条棱中间1个，共12条棱）','1个红面：6个（6个面中心各1个）','0个红面：1个（正中心）'],
-      formula:'3面=8(顶点)，2面=12(n-2)，1面=6(n-2)²，0面=(n-2)³',
-      diag:[{q:'正方体有几个顶点？',opts:['8个','6个','12个','4个'],c:0},
-            {q:'顶点处的小正方体被涂几个面？',opts:['3个面','2个面','1个面','6个面'],c:0},
-            {q:'面中心（非棱）的小正方体被涂几个面？',opts:['1个面','2个面','3个面','0个面'],c:0}]}
-  }},
-  {type:'题型12·粉刷墙壁综合',kn:0,gen:()=>{
-    const L=ri(8,15),W=ri(5,10),H=ri(3,5)
-    const d=ri(1,2),win=ri(1,3)
-    const walls=2*(L*H+W*H),ceil=L*W
-    const ans=walls+ceil-d*4-win*1.5
-    return{q:`教室长${L}m宽${W}m高${H}m，有${d}扇门（2m×2m）和${win}扇窗（1.5m×1m）。粉刷4面墙和天花板，实际面积是多少m²？`,
-      ans:`${ans}`,steps:[`4面墙=2×(${L}×${H}+${W}×${H})=${walls}m²`,`天花板=${L}×${W}=${ceil}m²`,`门面积=${d}×4=${d*4}m²`,`窗面积=${win}×1.5=${win*1.5}m²`,`实际=${walls}+${ceil}-${d*4}-${win*1.5}=${ans}m²`],formula:'粉刷面积=墙+天花板-门窗',
-      diag:[{q:'粉刷范围包括哪些？',opts:['4面墙+天花板','6个面','4面墙','地面+墙'],c:0},
-            {q:`4面墙面积=2×(${L}×${H}+${W}×${H})=？`,opts:[`${walls}m²`,`${ceil}m²`,`${L*H*2}m²`,`${walls+ceil}m²`],c:0},
-            {q:'应减去什么面积？',opts:['门和窗的面积','地面面积','不用减','只减门'],c:0}]}
-  }}
-]
-
-// ── Volume Problems (19 Types) ──
-const VOL_PROBS=[
-  {type:'题型1·体积单位选择',kn:0,gen:()=>{
-    const items=[
-      {q:'教室的体积用什么单位合适？',a:'m³',o:['m³','dm³','cm³','L']},
-      {q:'一块橡皮的体积用什么单位合适？',a:'cm³',o:['cm³','dm³','m³','mL']},
-      {q:'文具盒的体积用什么单位合适？',a:'dm³',o:['dm³','m³','cm³','km³']},
-      {q:'饮水机水桶容积用什么单位合适？',a:'L',o:['L','mL','cm³','m³']},
-      {q:'一滴药水约1___',a:'mL',o:['mL','L','dm³','m³']},
-    ]
-    const it=items[ri(0,items.length-1)]
-    return{q:it.q,ans:it.a,steps:['按物体大小选单位','大空间：m³；日用品：dm³或cm³；液体：L或mL',`答：${it.a}`],formula:'大→m³→dm³→cm³→小',
-      diag:[{q:'m³,dm³,cm³哪个最大？',opts:['m³','dm³','cm³','一样大'],c:0},{q:'1L=多少mL？',opts:['1000mL','100mL','10mL','10000mL'],c:0},{q:'1dm³=多少cm³？',opts:['1000cm³','100cm³','10cm³','10000cm³'],c:0}]}
-  }},
-  {type:'题型2·容积单位L与mL换算',kn:0,gen:()=>{
-    const t=ri(0,2)
-    if(t===0){const l=ri(2,20);return{q:`${l}L=____mL`,ans:`${l*1000}`,steps:[`1L=1000mL`,`${l}L=${l}×1000=${l*1000}mL`],formula:'L→mL：×1000',diag:[{q:'1L=多少mL？',opts:['1000mL','100mL','10mL','500mL'],c:0},{q:`${l}×1000=？`,opts:[`${l*1000}`,`${l*100}`,`${l+1000}`,`${l*10}`],c:0},{q:`${l}L=？mL`,opts:[`${l*1000}mL`,`${l*100}mL`,`${l/10}mL`,`${l}mL`],c:0}]}}
-    if(t===1){const ml=ri(2,20)*1000;return{q:`${ml}mL=____L`,ans:`${ml/1000}`,steps:[`1L=1000mL→mL÷1000=L`,`${ml}mL=${ml}÷1000=${ml/1000}L`],formula:'mL→L：÷1000',diag:[{q:'mL换L做什么运算？',opts:['÷1000','×1000','÷100','×100'],c:0},{q:`${ml}÷1000=？`,opts:[`${ml/1000}`,`${ml*1000}`,`${ml/100}`,`${ml-1000}`],c:0},{q:`${ml}mL=？L`,opts:[`${ml/1000}L`,`${ml*1000}L`,`${ml}L`,`${ml/100}L`],c:0}]}}
-    const l=ri(1,5),ml=ri(1,9)*100;return{q:`${l}L${ml}mL=____mL`,ans:`${l*1000+ml}`,steps:[`${l}L=${l*1000}mL`,`${l}L${ml}mL=${l*1000}+${ml}=${l*1000+ml}mL`],formula:'混合换算：先换再加',diag:[{q:`${l}L=多少mL？`,opts:[`${l*1000}mL`,`${l*100}mL`,`${l}mL`,`${l*10}mL`],c:0},{q:`${l*1000}+${ml}=？`,opts:[`${l*1000+ml}`,`${l*100+ml}`,`${l+ml}`,`${l*1000-ml}`],c:0},{q:`${l}L${ml}mL=？mL`,opts:[`${l*1000+ml}mL`,`${l*1000}mL`,`${l+ml}mL`,`${l*100+ml}mL`],c:0}]}
-  }},
-  {type:'题型3·体积单位换算',kn:0,gen:()=>{
-    const t=ri(0,3)
-    if(t===0){const v=ri(2,20);return{q:`${v}dm³=____cm³`,ans:`${v*1000}`,steps:[`1dm³=1000cm³`,`${v}dm³=${v}×1000=${v*1000}cm³`],formula:'dm³→cm³：×1000',diag:[{q:'1dm³=多少cm³？',opts:['1000cm³','100cm³','10cm³','10000cm³'],c:0},{q:`${v}×1000=？`,opts:[`${v*1000}`,`${v*100}`,`${v+1000}`,`${v*10}`],c:0},{q:`${v}dm³=？cm³`,opts:[`${v*1000}cm³`,`${v*100}cm³`,`${v}cm³`,`${v/10}cm³`],c:0}]}}
-    if(t===1){const v=ri(2,20)*1000;return{q:`${v}cm³=____dm³`,ans:`${v/1000}`,steps:[`cm³÷1000=dm³`,`${v}cm³=${v}÷1000=${v/1000}dm³`],formula:'cm³→dm³：÷1000',diag:[{q:'cm³换dm³做什么？',opts:['÷1000','×1000','÷100','×100'],c:0},{q:`${v}÷1000=？`,opts:[`${v/1000}`,`${v*1000}`,`${v/100}`,`${v-1000}`],c:0},{q:`${v}cm³=？dm³`,opts:[`${v/1000}dm³`,`${v*1000}dm³`,`${v}dm³`,`${v/100}dm³`],c:0}]}}
-    if(t===2){const v=ri(2,10);return{q:`${v}m³=____dm³`,ans:`${v*1000}`,steps:[`1m³=1000dm³`,`${v}m³=${v}×1000=${v*1000}dm³`],formula:'m³→dm³：×1000',diag:[{q:'1m³=多少dm³？',opts:['1000dm³','100dm³','10dm³','10000dm³'],c:0},{q:`${v}×1000=？`,opts:[`${v*1000}`,`${v*100}`,`${v}`,`${v*10}`],c:0},{q:`${v}m³=？dm³`,opts:[`${v*1000}dm³`,`${v*100}dm³`,`${v/1000}dm³`,`${v}dm³`],c:0}]}}
-    const v=ri(2,10)*1000;return{q:`${v}dm³=____m³`,ans:`${v/1000}`,steps:[`dm³÷1000=m³`,`${v}dm³=${v}÷1000=${v/1000}m³`],formula:'dm³→m³：÷1000',diag:[{q:'dm³换m³做什么？',opts:['÷1000','×1000','÷100','×100'],c:0},{q:`${v}÷1000=？`,opts:[`${v/1000}`,`${v*1000}`,`${v/100}`,`${v}`],c:0},{q:`${v}dm³=？m³`,opts:[`${v/1000}m³`,`${v*1000}m³`,`${v}m³`,`${v/100}m³`],c:0}]}
-  }},
-  {type:'题型4·长方体体积基础',kn:1,gen:()=>{
-    const a=ri(4,15),b=ri(3,10),h=ri(2,8),ans=a*b*h
-    return{q:`长方体长${a}cm宽${b}cm高${h}cm，体积是多少cm³？`,
-      ans:`${ans}`,steps:[`V=abh`,`=${a}×${b}×${h}`,`=${a*b}×${h}=${ans}cm³`],formula:'V=abh',
-      diag:[{q:'长方体体积公式是？',opts:['V=abh','V=2(ab+ah+bh)','V=a³','V=Sh'],c:0},
-            {q:`${a}×${b}=？`,opts:[`${a*b}`,`${a+b}`,`${a-b}`,`${a*h}`],c:0},
-            {q:`${a*b}×${h}=？`,opts:[`${ans}`,`${a*b+h}`,`${a*b*2}`,`${a+b+h}`],c:0}]}
-  }},
-  {type:'题型5·已知体积和两棱求第三棱',kn:1,gen:()=>{
-    const a=ri(3,10),b=ri(2,8),h=ri(2,8),v=a*b*h
-    const w=ri(0,2)
-    if(w===0)return{q:`长方体体积${v}cm³，长${a}cm宽${b}cm，高是多少cm？`,ans:`${h}`,steps:[`V=a×b×h→h=V÷(a×b)`,`h=${v}÷(${a}×${b})=${v}÷${a*b}=${h}cm`],formula:'h=V÷(ab)',diag:[{q:'求高用什么公式？',opts:['h=V÷(ab)','h=V×ab','h=V-a-b','h=V÷a'],c:0},{q:`${a}×${b}=？`,opts:[`${a*b}`,`${a+b}`,`${a*h}`,`${b*h}`],c:0},{q:`${v}÷${a*b}=？`,opts:[`${h}`,`${a*b}`,`${v*a}`,`${v+a}`],c:0}]}
-    if(w===1)return{q:`长方体体积${v}cm³，宽${b}cm高${h}cm，长是多少cm？`,ans:`${a}`,steps:[`a=V÷(b×h)`,`=${v}÷(${b}×${h})=${v}÷${b*h}=${a}cm`],formula:'a=V÷(bh)',diag:[{q:'求长用什么公式？',opts:['a=V÷(bh)','a=V×bh','a=V-b-h','a=V÷b'],c:0},{q:`${b}×${h}=？`,opts:[`${b*h}`,`${b+h}`,`${a*b}`,`${a*h}`],c:0},{q:`${v}÷${b*h}=？`,opts:[`${a}`,`${b*h}`,`${v+b}`,`${v-b*h}`],c:0}]}
-    return{q:`长方体体积${v}cm³，长${a}cm高${h}cm，宽是多少cm？`,ans:`${b}`,steps:[`b=V÷(a×h)`,`=${v}÷(${a}×${h})=${v}÷${a*h}=${b}cm`],formula:'b=V÷(ah)',diag:[{q:'求宽用什么公式？',opts:['b=V÷(ah)','b=V×ah','b=V-a-h','b=V÷a'],c:0},{q:`${a}×${h}=？`,opts:[`${a*h}`,`${a+h}`,`${a*b}`,`${b*h}`],c:0},{q:`${v}÷${a*h}=？`,opts:[`${b}`,`${a*h}`,`${v+a}`,`${v-a*h}`],c:0}]}
-  }},
-  {type:'题型6·正方体表面积和体积',kn:1,gen:()=>{
-    const a=ri(3,10),s=6*a*a,v=a*a*a
-    return{q:`正方体棱长${a}cm，求表面积和体积。`,
-      ans:`${s},${v}`,steps:[`S=6a²=6×${a}²=${s}cm²`,`V=a³=${a}³=${a*a}×${a}=${v}cm³`],formula:'S=6a²，V=a³',
-      diag:[{q:'正方体体积公式是？',opts:['V=a³','V=6a²','V=abh','V=3a'],c:0},
-            {q:`${a}²=？`,opts:[`${a*a}`,`${a+a}`,`${a*a*a}`,`${2*a}`],c:0},
-            {q:`${a}³=${a*a}×${a}=？`,opts:[`${v}`,`${a*a}`,`${s}`,`${a*3}`],c:0}]}
-  }},
-  {type:'题型7·已知体积求正方体棱长',kn:1,gen:()=>{
-    const a=ri(2,8),v=a*a*a
-    return{q:`正方体体积${v}cm³，棱长是多少cm？`,
-      ans:`${a}`,steps:[`V=a³→a=³√V`,`³√${v}=${a}cm`,`验证：${a}³=${v} ✓`],formula:'a=³√V',
-      diag:[{q:'正方体体积公式是？',opts:['V=a³','V=6a²','V=3a','V=a²'],c:0},
-            {q:`${a}³=？（验证）`,opts:[`${v}`,`${6*a*a}`,`${3*a}`,`${a*a}`],c:0},
-            {q:`体积${v}cm³，棱长是？`,opts:[`${a}cm`,`${a*a}cm`,`${v}cm`,`${a+1}cm`],c:0}]}
-  }},
-  {type:'题型8·棱长扩大n倍→体积变化',kn:1,gen:()=>{
-    const a=ri(2,5),n=ri(2,3),v1=a*a*a,v2=(n*a)*(n*a)*(n*a)
-    return{q:`正方体棱长${a}cm体积${v1}cm³，棱长扩大${n}倍后体积是多少cm³？`,
-      ans:`${v2}`,steps:[`棱长扩大${n}倍→体积扩大${n}³=${n*n*n}倍`,`新V=${v1}×${n*n*n}=${v2}cm³`,`验证：(${a*n})³=${v2}cm³ ✓`],formula:'棱长×n→体积×n³',
-      diag:[{q:'棱长扩大n倍，体积扩大几倍？',opts:[`n³=${n*n*n}倍`,`n倍`,`n²倍`,`2n倍`],c:0},
-            {q:`${n}³=？`,opts:[`${n*n*n}`,`${n*n}`,`${3*n}`,`${n*2}`],c:0},
-            {q:`${v1}×${n*n*n}=？`,opts:[`${v2}`,`${v1*n}`,`${v1*n*n}`,`${v1+n}`],c:0}]}
-  }},
-  {type:'题型9·体积实际应用（装载）',kn:1,gen:()=>{
-    const a=ri(4,12),b=ri(3,8),h=ri(2,6),n=ri(2,5),v=a*b*h
-    return{q:`沙坑长${a}m宽${b}m深${h}m，能装多少m³沙？用车运，每车${n}m³，需要几车？`,
-      ans:`${v},${Math.ceil(v/n)}`,steps:[`V=${a}×${b}×${h}=${v}m³`,`${v}÷${n}=${Math.floor(v/n)}…${v%n}`,`向上取整，需要${Math.ceil(v/n)}车`],formula:'V=abh，车数=V÷每车量（向上取整）',
-      diag:[{q:'求沙坑体积用什么公式？',opts:['V=长×宽×深','V=长×宽','V=6a²','S×2'],c:0},
-            {q:`${a}×${b}×${h}=？`,opts:[`${v}`,`${a*b}`,`${a+b+h}`,`${a*b+h}`],c:0},
-            {q:`${v}÷${n}需几车（向上取整）？`,opts:[`${Math.ceil(v/n)}车`,`${Math.floor(v/n)}车`,`${v*n}车`,`${v-n}车`],c:0}]}
-  }},
-  {type:'题型10·容积计算',kn:1,gen:()=>{
-    const a=ri(4,10),b=ri(3,8),h=ri(3,8),v=a*b*h
-    return{q:`水箱内部长${a}dm宽${b}dm高${h}dm，容积是多少升？`,
-      ans:`${v}`,steps:[`容积=内长×内宽×内高`,`=${a}×${b}×${h}=${v}dm³`,`1dm³=1L，容积=${v}L`],formula:'容积=内长×内宽×内高，1dm³=1L',
-      diag:[{q:'容积与体积的区别？',opts:['容积量内部，体积量外部','一样的','容积更大','体积更大'],c:0},
-            {q:`${a}×${b}×${h}=？`,opts:[`${v}`,`${a*b}`,`${a+b+h}`,`${a*b+b*h}`],c:0},
-            {q:`${v}dm³=？L`,opts:[`${v}L`,`${v*1000}L`,`${v/1000}L`,`${v*100}L`],c:0}]}
-  }},
-  {type:'题型11·排水法求物体体积',kn:2,gen:()=>{
-    const L=ri(10,30),W=ri(8,20),rise=ri(2,8),ans=L*W*rise
-    return{q:`长${L}cm宽${W}cm的水箱，放入石块后水面上升${rise}cm。石块体积是多少cm³？`,
-      ans:`${ans}`,steps:[`V石=S底×Δh`,`S底=${L}×${W}=${L*W}cm²`,`V石=${L*W}×${rise}=${ans}cm³`],formula:'V物=S底×水面上升高度',
-      diag:[{q:'排水法中，物体体积等于什么？',opts:['底面积×水面上升高度','底面积×原水深','底面积÷上升高度','长×宽×高'],c:0},
-            {q:`底面积=${L}×${W}=？`,opts:[`${L*W}cm²`,`${L+W}cm²`,`${2*(L+W)}cm²`,`${L*W*2}cm²`],c:0},
-            {q:`${L*W}×${rise}=？`,opts:[`${ans}`,`${L*W+rise}`,`${L*W*2}`,`${rise*rise}`],c:0}]}
-  }},
-  {type:'题型12·水面上升高度计算',kn:2,gen:()=>{
-    const L=ri(5,15),W=ri(4,10),h=ri(2,6),obj_v=L*W*h
-    return{q:`水箱底面积${L*W}cm²，放入体积${obj_v}cm³的铁块，水面升高多少cm？`,
-      ans:`${h}`,steps:[`上升高度=V物÷S底`,`=${obj_v}÷${L*W}=${h}cm`],formula:'Δh=V物÷S底',
-      diag:[{q:'水面上升高度如何算？',opts:['V物÷S底','S底×V物','原水深+V物','V物-S底'],c:0},
-            {q:`${obj_v}÷${L*W}=？`,opts:[`${h}`,`${obj_v*L*W}`,`${obj_v+L*W}`,`${h*2}`],c:0},
-            {q:'单位正确时，答案单位是？',opts:['cm','cm²','cm³','m'],c:0}]}
-  }},
-  {type:'题型13·挖空后剩余体积',kn:2,gen:()=>{
-    const a=ri(6,15),b=ri(4,10),h=ri(4,10)
-    const la=ri(1,Math.floor(a/3)),lb=ri(1,Math.floor(b/3))
-    const vBig=a*b*h,vHole=la*lb*h,ans=vBig-vHole
-    return{q:`长${a}cm宽${b}cm高${h}cm的木块，挖去长${la}cm宽${lb}cm高${h}cm的孔，剩余体积多少cm³？`,
-      ans:`${ans}`,steps:[`V大=${a}×${b}×${h}=${vBig}cm³`,`V孔=${la}×${lb}×${h}=${vHole}cm³`,`V剩=${vBig}-${vHole}=${ans}cm³`],formula:'V剩=V大-V挖',
-      diag:[{q:'挖空后剩余体积怎么算？',opts:['V大-V挖','V大+V挖','V大×V挖','V大÷V挖'],c:0},
-            {q:`大块体积=${a}×${b}×${h}=？`,opts:[`${vBig}cm³`,`${vHole}cm³`,`${a*b}cm²`,`${ans}cm³`],c:0},
-            {q:`挖去部分=${la}×${lb}×${h}=？`,opts:[`${vHole}cm³`,`${vBig}cm³`,`${la+lb+h}cm`,`${vHole*2}cm³`],c:0}]}
-  }},
-  {type:'题型14·熔铸问题（体积不变）',kn:2,gen:()=>{
-    const a=ri(3,8),n=ri(2,5),vT=a*a*a*n,ba=a,h=vT/(ba*ba)
-    return{q:`${n}个棱长${a}cm的正方体铁块熔铸成底面${a}cm×${a}cm的长方体，高是多少cm？`,
-      ans:`${h}`,steps:[`总体积=${n}×${a}³=${n}×${a*a*a}=${vT}cm³`,`熔铸体积不变`,`高=${vT}÷(${a}×${a})=${vT}÷${a*a}=${h}cm`],formula:'熔铸：V前=V后',
-      diag:[{q:'熔铸前后体积如何变化？',opts:['体积不变','变大','变小','无法确定'],c:0},
-            {q:`${n}个正方体总体积=${n}×${a*a*a}=？`,opts:[`${vT}cm³`,`${a*a*a}cm³`,`${n*a}cm³`,`${vT/2}cm³`],c:0},
-            {q:`高=${vT}÷${a*a}=？`,opts:[`${h}cm`,`${vT}cm`,`${a*a}cm`,`${h*2}cm`],c:0}]}
-  }},
-  {type:'题型15·正方体容器装水',kn:1,gen:()=>{
-    const a=ri(4,12),wh=ri(1,a-1),v=a*a*wh
-    return{q:`棱长${a}dm的正方体水箱，装了${wh}dm深的水，水的体积是多少dm³（升）？`,
-      ans:`${v}`,steps:[`底面积=${a}×${a}=${a*a}dm²`,`V水=${a*a}×${wh}=${v}dm³`,`1dm³=1L，V水=${v}L`],formula:'V水=S底×水深',
-      diag:[{q:'水的体积等于什么？',opts:['底面积×水深','底面积×容器高','底面积+水深','底面积÷水深'],c:0},
-            {q:`底面积=${a}×${a}=？`,opts:[`${a*a}dm²`,`${4*a}dm`,`${a*a*a}dm³`,`${6*a*a}dm²`],c:0},
-            {q:`${a*a}×${wh}=？`,opts:[`${v}`,`${a*a+wh}`,`${a*wh}`,`${a*a*a}`],c:0}]}
-  }},
-  {type:'题型16·组合体体积（加法）',kn:1,gen:()=>{
-    const a1=ri(4,10),b1=ri(3,8),h1=ri(2,6),a2=ri(3,8),b2=ri(2,6),h2=ri(2,6)
-    const v1=a1*b1*h1,v2=a2*b2*h2,ans=v1+v2
-    return{q:`组合体由两长方体组成：大的${a1}×${b1}×${h1}cm，小的${a2}×${b2}×${h2}cm，总体积是多少cm³？`,
-      ans:`${ans}`,steps:[`V₁=${a1}×${b1}×${h1}=${v1}cm³`,`V₂=${a2}×${b2}×${h2}=${v2}cm³`,`V总=${v1}+${v2}=${ans}cm³`],formula:'V总=V₁+V₂',
-      diag:[{q:'求组合体体积用什么方法？',opts:['分割后相加','只算大的','面积×2','用正方体公式'],c:0},
-            {q:`大长方体V=${a1}×${b1}×${h1}=？`,opts:[`${v1}cm³`,`${a1*b1}cm²`,`${v2}cm³`,`${ans}cm³`],c:0},
-            {q:`${v1}+${v2}=？`,opts:[`${ans}`,`${v1-v2}`,`${v1*v2}`,`${v1+v2+1}`],c:0}]}
-  }},
-  {type:'题型17·切割后体积变化',kn:2,gen:()=>{
-    const a=ri(8,20),b=ri(6,15),h=ri(4,10)
-    const ca=ri(2,Math.floor(a/3)),cb=ri(2,Math.floor(b/3)),ch=ri(2,Math.floor(h/2))
-    const vBig=a*b*h,vCut=ca*cb*ch,ans=vBig-vCut
-    return{q:`长${a}cm宽${b}cm高${h}cm的长方体，从角切去长${ca}cm宽${cb}cm高${ch}cm的小块，剩余体积？`,
-      ans:`${ans}`,steps:[`V大=${a}×${b}×${h}=${vBig}cm³`,`V切=${ca}×${cb}×${ch}=${vCut}cm³`,`V剩=${vBig}-${vCut}=${ans}cm³`],formula:'V剩=V大-V切去',
-      diag:[{q:'切角后剩余体积怎么算？',opts:['V大-V切','V大+V切','V大×V切','V大÷V切'],c:0},
-            {q:`大块V=${a}×${b}×${h}=？`,opts:[`${vBig}cm³`,`${vCut}cm³`,`${a*b}cm²`,`${ans}cm³`],c:0},
-            {q:`切去部分=${ca}×${cb}×${ch}=？`,opts:[`${vCut}cm³`,`${vBig}cm³`,`${ca+cb+ch}cm`,`${vCut*2}cm³`],c:0}]}
-  }},
-  {type:'题型18·水面上升与溢出',kn:2,gen:()=>{
-    const L=ri(10,20),W=ri(8,15),cH=ri(10,18),wH=ri(4,8)
-    const maxRise=cH-wH-1,riseV=maxRise*L*W
-    return{q:`水箱长${L}cm宽${W}cm高${cH}cm，已装水${wH}cm深。放入体积${riseV}cm³石块，水面升高多少cm？新水深是多少cm？`,
-      ans:`${maxRise},${wH+maxRise}`,steps:[`上升高度=${riseV}÷(${L}×${W})=${riseV}÷${L*W}=${maxRise}cm`,`新水深=${wH}+${maxRise}=${wH+maxRise}cm`],formula:'Δh=V物÷S底，新高度=原高度+Δh',
-      diag:[{q:'水面上升高度如何计算？',opts:['V物÷底面积','底面积×V物','原水深+V物','V物-底面积'],c:0},
-            {q:`底面积=${L}×${W}=？`,opts:[`${L*W}cm²`,`${L+W}cm²`,`${2*(L+W)}cm²`,`${L*W*2}cm²`],c:0},
-            {q:`${riseV}÷${L*W}=？`,opts:[`${maxRise}cm`,`${riseV}cm`,`${L*W}cm`,`${maxRise*2}cm`],c:0}]}
-  }},
-  {type:'题型19·综合应用（游泳池）',kn:1,gen:()=>{
-    const L=ri(25,50),W=ri(10,20),H=ri(1,4),v=L*W*H,t=ri(2,6),rate=v/t
-    return{q:`游泳池长${L}m宽${W}m深${H}m。①容积多少m³？②用泵${t}小时注满，每小时注水多少m³？`,
-      ans:`${v},${rate}`,steps:[`①V=${L}×${W}×${H}=${v}m³`,`②每小时=${v}÷${t}=${rate}m³`],formula:'V=abh，速率=总量÷时间',
-      diag:[{q:'求游泳池容积用什么公式？',opts:['V=长×宽×深','V=6a²','V=长×宽','S×2'],c:0},
-            {q:`${L}×${W}×${H}=？`,opts:[`${v}m³`,`${L*W}m²`,`${L+W+H}m`,`${v/2}m³`],c:0},
-            {q:`每小时=${v}÷${t}=？`,opts:[`${rate}m³`,`${v*t}m³`,`${v+t}m³`,`${rate/2}m³`],c:0}]}
-  }}
-]
-
-// ── Engine ──
-let unit='',probList=[],curIdx=0,curProb=null
-let stats={total:0,correct:0,hints:0,socratic:0,wrong:[]}
-let diagStep=0,socStep=0,answered=false,showingDiag=false,showingSoc=false
-
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'))
-  document.getElementById(id).classList.add('active')
-  window.scrollTo(0,0)
-}
-function goHome(){stats={total:0,correct:0,hints:0,socratic:0,wrong:[]};showScreen('home')}
-
-function startUnit(u){
-  unit=u; probList=[]
-  if(u==='sa'||u==='all') SA_PROBS.forEach(p=>probList.push(p))
-  if(u==='vol'||u==='all') VOL_PROBS.forEach(p=>probList.push(p))
-  for(let i=probList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[probList[i],probList[j]]=[probList[j],probList[i]]}
-  buildKn(); showScreen('knowledge')
+function makeOpts(correct, w1, w2, w3) {
+  const all = [
+    {v:String(correct),c:true},{v:String(w1),c:false},
+    {v:String(w2),c:false},{v:String(w3),c:false}
+  ];
+  const seen=new Set([all[0].v]);
+  for(let i=1;i<4;i++){if(seen.has(all[i].v))all[i].v+='*';seen.add(all[i].v);}
+  for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+  return {opts:all.map((x,i)=>['A','B','C','D'][i]+'. '+x.v), correct:all.findIndex(x=>x.c)};
 }
 
-function buildKn(){
-  const kns=unit==='sa'?SA_KN:unit==='vol'?VOL_KN:[...SA_KN,...VOL_KN]
-  let h='<h2 style="color:#1a6fc4;margin:16px 0 12px;font-size:1.4em">📚 知识点总览</h2>'
-  kns.forEach(k=>{
-    h+=`<div class="kn-card"><h2>${k.title}</h2>`
-    k.formulas.forEach(f=>h+=`<div class="formula">📐 ${f}</div>`)
-    h+=`<ul>${k.points.map(p=>`<li>${p}</li>`).join('')}</ul>`
-    k.tips.forEach(t=>h+=`<div class="tip">💡 ${t}</div>`)
-    h+=`</div>`
-  })
-  document.getElementById('kn-content').innerHTML=h
+// ── SA Units ─────────────────────────────────────────────────────────────────
+const SA_UNITS=[
+  {
+    id:'sa-1',title:'题型1·长方体表面积基础',
+    kn:{title:'知识点1：长方体表面积公式',
+      formulas:['S = 2(ab + ah + bh)','a=长，b=宽，h=高'],
+      points:['长方体6个面，相对两面完全相同','三对面：上下(ab)、前后(ah)、左右(bh)'],
+      tips:['口诀：三对面，各算面积，乘2再相加']},
+    genProb(){
+      const a=ri(5,20),b=ri(3,12),h=ri(3,10),ans=2*(a*b+a*h+b*h);
+      const {opts,correct}=makeOpts(ans+'cm²',(a*b+a*h+b*h)+'cm²',2*(a*b+a*h)+'cm²',2*(a*h+b*h)+'cm²');
+      return{q:`一个长方体，长${a}cm，宽${b}cm，高${h}cm。表面积是多少cm²？`,opts,correct,
+        steps:[`公式：S=2(ab+ah+bh)`,`代入：S=2(${a}×${b}+${a}×${h}+${b}×${h})`,`=2(${a*b}+${a*h}+${b*h})`,`=2×${a*b+a*h+b*h}=${ans}cm²`],
+        formula:'S=2(ab+ah+bh)'};}
+  },
+  {
+    id:'sa-2',title:'题型2·正方体表面积',
+    kn:{title:'知识点2：正方体表面积公式',
+      formulas:['S = 6a²','a=棱长（6个面完全相同）'],
+      points:['正方体6个面全等，每面面积=棱长²','棱长×棱长×6即可'],
+      tips:['S=6a²，乘的是6，不是4也不是2！']},
+    genProb(){
+      const a=ri(4,15),ans=6*a*a;
+      const {opts,correct}=makeOpts(ans+'cm²',(4*a*a)+'cm²',(a*a)+'cm²',(6*a)+'cm²');
+      return{q:`一个正方体，棱长${a}cm，表面积是多少cm²？`,opts,correct,
+        steps:[`公式：S=6a²`,`=6×${a}×${a}=6×${a*a}=${ans}cm²`],
+        formula:'S=6a²'};}
+  },
+  {
+    id:'sa-3',title:'题型3·开口容器表面积',
+    kn:{title:'知识点3：缺面问题（开口容器）',
+      formulas:['无盖：S=2(ab+ah+bh)−ab','五面：S=2(ah+bh)+ab'],
+      points:['无盖水箱少一个顶面(ab)','四面通道少两个端面(bh或ah)'],
+      tips:['先算完整表面积，再减去缺少的面']},
+    genProb(){
+      const a=ri(5,15),b=ri(3,10),h=ri(3,8),full=2*(a*b+a*h+b*h),ans=full-a*b;
+      const {opts,correct}=makeOpts(ans+'cm²',full+'cm²',(full-2*a*b)+'cm²',(2*(a*h+b*h)+a*b)+'cm²');
+      return{q:`制作无盖长方体水箱，长${a}cm，宽${b}cm，高${h}cm。需要材料多少cm²？`,opts,correct,
+        steps:[`完整表面积：2(${a*b}+${a*h}+${b*h})=${full}cm²`,`减去顶面：${a}×${b}=${a*b}cm²`,`S=${full}−${a*b}=${ans}cm²`],
+        formula:'S=2(ab+ah+bh)−ab'};}
+  },
+  {
+    id:'sa-4',title:'题型4·两长方体拼合',
+    kn:{title:'知识点4：拼合后的表面积',
+      formulas:['S拼=S₁+S₂−2×接触面积'],
+      points:['两个长方体拼在一起，各自减少一个接触面','共减去2个接触面（两边各一个）'],
+      tips:['关键：找到接触面，S总=S₁+S₂−2×接触面']},
+    genProb(){
+      const a=ri(6,14),b=ri(4,10),h=ri(3,8),a2=ri(4,10),h2=ri(3,8);
+      const s1=2*(a*b+a*h+b*h),s2=2*(a2*b+a2*h2+b*h2);
+      const touch=b*Math.min(h,h2),ans=s1+s2-2*touch;
+      const {opts,correct}=makeOpts(ans+'cm²',(s1+s2)+'cm²',(s1+s2-touch)+'cm²',(s1+s2-4*touch)+'cm²');
+      return{q:`两长方体沿宽${b}cm面拼合：第一个${a}×${b}×${h}cm，第二个${a2}×${b}×${h2}cm。拼合后总表面积？（接触面${b}×${Math.min(h,h2)}cm²）`,opts,correct,
+        steps:[`S₁=2(${a*b}+${a*h}+${b*h})=${s1}cm²`,`S₂=2(${a2*b}+${a2*h2}+${b*h2})=${s2}cm²`,`接触面=${touch}cm²`,`S总=${s1}+${s2}−2×${touch}=${ans}cm²`],
+        formula:'S=S₁+S₂−2×接触面'};}
+  },
+  {
+    id:'sa-5',title:'题型5·实际面积问题',
+    kn:{title:'知识点5：生活中的表面积问题',
+      formulas:['四面墙：S=2(a+b)×h','四面墙+天花板：S=2(ah+bh)+ab'],
+      points:['需判断哪几面需要涂/贴','门窗面积要从总面积中减去'],
+      tips:['仔细读题，确认计算哪些面']},
+    genProb(){
+      const a=ri(8,16),b=ri(6,12),h=ri(3,5),ans=2*(a*h+b*h)+a*b;
+      const {opts,correct}=makeOpts(ans+'m²',(2*(a+b)*h)+'m²',(2*(a*b+a*h+b*h))+'m²',(2*(a*h+b*h))+'m²');
+      return{q:`教室长${a}m，宽${b}m，高${h}m，刷四面墙和天花板（不含地面），共需刷多少m²？`,opts,correct,
+        steps:[`四面墙：2×(${a*h}+${b*h})=${2*(a*h+b*h)}m²`,`天花板：${a}×${b}=${a*b}m²`,`合计：${2*(a*h+b*h)}+${a*b}=${ans}m²`],
+        formula:'S=2(ah+bh)+ab'};}
+  },
+  {
+    id:'sa-6',title:'题型6·正方体涂色切割',
+    kn:{title:'知识点6：正方体涂色后切割',
+      formulas:['角上：3面，共8个','棱上(非角)：2面，共12(n−2)个','面中心：1面，共6(n−2)²个','内部：0面，(n−2)³个'],
+      points:['大正方体棱长n，切成1cm³小块共n³个','按位置分类：角、棱、面中心、内部'],
+      tips:['先数角(8个)，再数棱中间，再数面中心']},
+    genProb(){
+      const n=ri(3,5);
+      const face=6*(n-2)**2,edge=12*(n-2),corner=8,inner=(n-2)**3;
+      const {opts,correct}=makeOpts(face+'个',edge+'个',corner+'个',inner+'个');
+      return{q:`棱长${n}cm正方体六面涂色后切成1cm³小块（共${n**3}个），恰好只有1个面涂色的有多少个？`,opts,correct,
+        steps:[`角(3面)=8个，棱中间(2面)=${edge}个`,`面中心(1面)=6×(${n}−2)²=6×${(n-2)**2}=${face}个`,`内部(0面)=${inner}个`,`答：${face}个`],
+        formula:'6×(n−2)²'};}
+  }
+];
+
+const VOL_UNITS=[
+  {
+    id:'vol-1',title:'题型7·长方体体积基础',
+    kn:{title:'知识点7：长方体体积公式',
+      formulas:['V = a × b × h','a=长，b=宽，h=高'],
+      points:['体积=物体占据空间的大小','单位：cm³、dm³、m³'],
+      tips:['V=abh，三边长度相乘']},
+    genProb(){
+      const a=ri(5,20),b=ri(3,12),h=ri(3,10),ans=a*b*h;
+      const {opts,correct}=makeOpts(ans+'cm³',(a*b+a*h+b*h)+'cm³',(2*(a*b+a*h+b*h))+'cm³',(a+b+h)+'cm³');
+      return{q:`长方体长${a}cm，宽${b}cm，高${h}cm，体积多少cm³？`,opts,correct,
+        steps:[`V=a×b×h=${a}×${b}×${h}=${ans}cm³`],
+        formula:'V=abh'};}
+  },
+  {
+    id:'vol-2',title:'题型8·正方体体积',
+    kn:{title:'知识点8：正方体体积公式',
+      formulas:['V = a³ = a×a×a','a=棱长'],
+      points:['正方体三边相等，V=棱长的三次方','a³ 读作"a的三次方"，不是3a'],
+      tips:['a³ = a×a×a，三个a相乘，不是乘以3！']},
+    genProb(){
+      const a=ri(3,12),ans=a**3;
+      const {opts,correct}=makeOpts(ans+'cm³',(3*a)+'cm³',(6*a*a)+'cm³',(a*a)+'cm³');
+      return{q:`正方体棱长${a}cm，体积多少cm³？`,opts,correct,
+        steps:[`V=a³=${a}×${a}×${a}=${ans}cm³`],
+        formula:'V=a³'};}
+  },
+  {
+    id:'vol-3',title:'题型9·体积单位换算',
+    kn:{title:'知识点9：体积单位换算',
+      formulas:['1 m³ = 1000 dm³','1 dm³ = 1000 cm³','1 dm³ = 1升(L)','1 cm³ = 1毫升(mL)'],
+      points:['相邻体积单位进率是1000（不是100！）','dm³=升，cm³=毫升，常用于生活'],
+      tips:['大→小乘1000，小→大除以1000']},
+    genProb(){
+      const t=ri(2,8);
+      const types=[
+        {q:`${t} m³ = ? dm³`,ans:t*1000+'dm³',w1:(t*100)+'dm³',w2:(t*10)+'dm³',w3:(t*10000)+'dm³'},
+        {q:`${t*2} dm³ = ? cm³`,ans:(t*2000)+'cm³',w1:(t*200)+'cm³',w2:(t*20)+'cm³',w3:(t*20000)+'cm³'},
+        {q:`${t*500} cm³ = ? dm³`,ans:(t/2)+'dm³',w1:(t*5)+'dm³',w2:(t*50)+'dm³',w3:(t/5)+'dm³'},
+        {q:`${t} dm³ = ? 升(L)`,ans:t+'L',w1:(t*10)+'L',w2:(t*100)+'L',w3:(t/10)+'L'}
+      ];
+      const c=types[ri(0,3)];
+      const {opts,correct}=makeOpts(c.ans,c.w1,c.w2,c.w3);
+      return{q:c.q,opts,correct,
+        steps:['相邻体积单位进率=1000','m³→dm³ ×1000；dm³→cm³ ×1000','dm³=升，cm³=毫升'],
+        formula:'1m³=1000dm³，1dm³=1000cm³'};}
+  },
+  {
+    id:'vol-4',title:'题型10·容积问题',
+    kn:{title:'知识点10：容积',
+      formulas:['容积=容器内部可装液体的体积','无壁厚时：容积=体积'],
+      points:['容积：能装多少；体积：占多大空间','有壁厚时用内部尺寸算容积'],
+      tips:['装液体→用容积（看内部尺寸）']},
+    genProb(){
+      const a=ri(4,15),b=ri(3,10),h=ri(3,8),v=a*b*h;
+      const ans=v>=1000?(v/1000)+'L':v+'mL';
+      const {opts,correct}=makeOpts(ans,v+'mL',v>=1000?(v/100)+'L':(v*10)+'mL',(v+100)+'cm³');
+      return{q:`水箱内部长${a}cm，宽${b}cm，高${h}cm，最多装多少${v>=1000?'升(L)':'毫升(mL)'}水？`,opts,correct,
+        steps:[`容积=${a}×${b}×${h}=${v}cm³`,v>=1000?`${v}cm³=${v}mL=${v/1000}L`:`${v}cm³=${v}mL`,`答：${ans}`],
+        formula:'V容=内长×内宽×内高'};}
+  },
+  {
+    id:'vol-5',title:'题型11·排水法（不规则物体）',
+    kn:{title:'知识点11：排水法测不规则物体体积',
+      formulas:['V物=底面积×水位上升高度（Δh）'],
+      points:['放入物体→水位升高，升高部分体积=物体体积','前提：物体完全浸没在水中'],
+      tips:['V物=容器底面积×Δh']},
+    genProb(){
+      const a=ri(8,20),b=ri(5,12),rise=ri(2,6),ans=a*b*rise;
+      const {opts,correct}=makeOpts(ans+'cm³',(a*b)+'cm³',(a+b+rise)+'cm³',(a*b*rise*2)+'cm³');
+      return{q:`长${a}cm宽${b}cm水箱放入石头，水位上升${rise}cm，石头体积多少cm³？`,opts,correct,
+        steps:[`V石=底面积×水位上升高度`,`=${a}×${b}×${rise}=${ans}cm³`],
+        formula:'V物=底面积×Δh'};}
+  },
+  {
+    id:'vol-6',title:'题型12·水位变化计算',
+    kn:{title:'知识点12：水位变化问题',
+      formulas:['V物=底面积×|水位变化量|'],
+      points:['放入物体→水位升，取出→水位降','容器中水总量不变'],
+      tips:['无论放入还是取出，V物=底面积×|Δh|']},
+    genProb(){
+      const a=ri(8,20),b=ri(5,12),h1=ri(5,10),h2=ri(2,h1-1),ans=a*b*(h1-h2);
+      const {opts,correct}=makeOpts(ans+'cm³',(a*b*h1)+'cm³',(a*b*h2)+'cm³',((a+b)*(h1-h2))+'cm³');
+      return{q:`底面${a}cm×${b}cm容器，放入物体前水深${h1}cm，取出后水深${h2}cm，物体体积多少cm³？`,opts,correct,
+        steps:[`水位下降：${h1}−${h2}=${h1-h2}cm`,`V物=${a}×${b}×${h1-h2}=${ans}cm³`],
+        formula:'V物=底面积×|Δh|'};}
+  },
+  {
+    id:'vol-7',title:'题型13·挖空体积',
+    kn:{title:'知识点13：挖空（剩余）体积',
+      formulas:['V剩=V外−V内（挖去部分）'],
+      points:['从大形体中挖去小形体，剩余=外-内','铁管、框架都用"外-内"计算'],
+      tips:['画出外形和挖空尺寸，分别计算再相减']},
+    genProb(){
+      const a=ri(8,16),b=ri(6,12),h=ri(5,10),w=ri(1,2);
+      const ia=a-2*w,ib=b-2*w,vOut=a*b*h,vIn=ia*ib*h,ans=vOut-vIn;
+      const {opts,correct}=makeOpts(ans+'cm³',vOut+'cm³',vIn+'cm³',(vOut+vIn)+'cm³');
+      return{q:`长方体${a}×${b}×${h}cm，贯穿挖去${ia}×${ib}×${h}cm，剩余体积多少cm³？`,opts,correct,
+        steps:[`V外=${a}×${b}×${h}=${vOut}cm³`,`V内=${ia}×${ib}×${h}=${vIn}cm³`,`V剩=${vOut}−${vIn}=${ans}cm³`],
+        formula:'V剩=V外−V内'};}
+  },
+  {
+    id:'vol-8',title:'题型14·熔铸问题',
+    kn:{title:'知识点14：熔铸（体积守恒）',
+      formulas:['V铸前=V铸后（体积不变）'],
+      points:['金属熔化重铸，忽略损耗则体积守恒','用V₁=V₂求新形状的某条边'],
+      tips:['设未知边为x，令V₁=V₂，解方程']},
+    genProb(){
+      const a=ri(5,12),b=ri(4,8),h=ri(3,6),v=a*b*h;
+      const a2=ri(4,10),b2=ri(3,8);
+      const h2=Math.round(v/(a2*b2)*10)/10;
+      const {opts,correct}=makeOpts(h2+'cm',(h2+ri(1,3))+'cm',Math.round(v/(a2+b2)*10)/10+'cm',(h2*2)+'cm');
+      return{q:`${a}×${b}×${h}cm铁块熔化后铸成底面${a2}cm×${b2}cm的长方体，高是多少cm？`,opts,correct,
+        steps:[`V原=${a}×${b}×${h}=${v}cm³`,`体积不变：${a2}×${b2}×h=${v}`,`h=${v}÷${a2}÷${b2}=${h2}cm`],
+        formula:'V₁=V₂，h=V÷a₂÷b₂'};}
+  }
+];
+
+// ── Quiz State ────────────────────────────────────────────────────────────────
+let mode='sa',units=[],unitIdx=0,phase='kn';
+let currentProbs=[],probIdx=0,hintStep=0;
+let answers=[],wrongBook=[],prevScreen='home';
+
+function loadWB(){try{wrongBook=JSON.parse(localStorage.getItem('mathWrongBook')||'[]');}catch(e){wrongBook=[];}updateWBCount();}
+function saveWB(){localStorage.setItem('mathWrongBook',JSON.stringify(wrongBook));updateWBCount();}
+function updateWBCount(){const el=$('wb-count');if(el)el.textContent=wrongBook.length>0?`(${wrongBook.length})`:''; }
+
+function startMode(m){
+  mode=m;
+  if(m==='sa')units=[...SA_UNITS];
+  else if(m==='vol')units=[...VOL_UNITS];
+  else{units=[...SA_UNITS,...VOL_UNITS];for(let i=units.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[units[i],units[j]]=[units[j],units[i]];}}
+  unitIdx=0;phase='kn';answers=[];
+  showScreen('learn');showKN();
+}
+
+function showKN(){
+  $('kn-panel').style.display='block';$('quiz-panel').style.display='none';
+  const u=units[unitIdx],kn=u.kn;
+  $('kn-badge').textContent=`知识点 ${unitIdx+1}/${units.length}`;
+  $('kn-title').textContent=kn.title;
+  $('learn-progress').textContent=`${unitIdx+1}/${units.length} · ${u.title}`;
+  $('kn-formulas').innerHTML=kn.formulas.map(f=>`<div class="formula-box">${f}</div>`).join('');
+  $('kn-points').innerHTML=`<ul class="point-list">${kn.points.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+  $('kn-tips').innerHTML=kn.tips.map(tip=>`<div class="tip-box">💡 ${tip}</div>`).join('');
 }
 
 function startQuiz(){
-  curIdx=0; stats={total:0,correct:0,hints:0,socratic:0,wrong:[]}
-  loadQ(); showScreen('quiz')
-}
-function showKnowledge(){buildKn();showScreen('knowledge')}
-
-function loadQ(){
-  if(curIdx>=probList.length){showSummary();return}
-  const def=probList[curIdx]; curProb={...def.gen(),type:def.type,kn:def.kn}
-  answered=false;showingDiag=false;showingSoc=false;diagStep=0;socStep=0
-  document.getElementById('q-type-label').textContent=curProb.type
-  document.getElementById('q-text').textContent=curProb.q
-  document.getElementById('ans-input').value='';document.getElementById('ans-input').style.borderColor='#b3d4f5'
-  ;['feedback-box','diag-box','soc-box','similar-box'].forEach(id=>{
-    const el=document.getElementById(id);el.style.display='none'
-    if(id==='feedback-box')el.className='feedback'
-  })
-  document.getElementById('next-btn').style.display='none'
-  document.getElementById('fb-steps').innerHTML=''
-  const pct=Math.round(curIdx/probList.length*100)
-  document.getElementById('prog-fill').style.width=pct+'%'
-  document.getElementById('q-counter').textContent=`第${curIdx+1}/${probList.length}题`
-  document.getElementById('q-score').textContent=`✅ ${stats.correct} 正确 ❌ ${stats.wrong.length} 错误`
+  phase='quiz';probIdx=0;
+  currentProbs=[units[unitIdx].genProb(),units[unitIdx].genProb(),units[unitIdx].genProb()];
+  const seen=new Set([currentProbs[0].q]);
+  for(let i=1;i<3;i++){let t=0;while(seen.has(currentProbs[i].q)&&t++<5)currentProbs[i]=units[unitIdx].genProb();seen.add(currentProbs[i].q);}
+  $('kn-panel').style.display='none';$('quiz-panel').style.display='block';
+  showProb();
 }
 
-function norm(s){return String(s).replace(/\s+/g,'').replace(/[，、]/g,',').toLowerCase()}
+function showProb(){
+  hintStep=0;const p=currentProbs[probIdx];
+  $('quiz-unit-label').textContent=units[unitIdx].title;
+  $('quiz-prob-label').textContent=`第${probIdx+1}/3题`;
+  $('quiz-prog').style.width=((unitIdx*3+probIdx)/(units.length*3)*100)+'%';
+  $('q-text').textContent=p.q;
+  $('hint-area').style.display='none';$('hint-area').innerHTML='';
+  $('opts').innerHTML=p.opts.map((o,i)=>`<button class="opt-btn" onclick="selectOpt(${i})">${o}</button>`).join('');
+  $('feedback').style.display='none';
+  $('steps-reveal').style.display='none';
+  $('quiz-actions').style.display='none';$('quiz-actions').innerHTML='';
+  $('hint-btn').style.display='inline-block';
+}
 
-function checkAnswer(){
-  if(answered)return
-  const inp=document.getElementById('ans-input').value.trim()
-  if(!inp){alert('请输入答案');return}
-  const nums=norm(curProb.ans).split(',')
-  const ok=nums.every(n=>norm(inp).includes(n))
-  stats.total++
-  const fb=document.getElementById('feedback-box'); fb.style.display='block'
-  if(ok){
-    answered=true; stats.correct++
-    document.getElementById('ans-input').style.borderColor='#4caf50'
-    fb.className='feedback correct'
-    document.getElementById('fb-title').textContent='✅ 回答正确！'
-    document.getElementById('fb-msg').textContent='太棒了！解题过程：'
-    document.getElementById('fb-steps').innerHTML=curProb.steps.map(s=>`<li>${s}</li>`).join('')
-    document.getElementById('next-btn').style.display='block'
-  } else {
-    document.getElementById('ans-input').style.borderColor='#f44336'
-    fb.className='feedback wrong'
-    document.getElementById('fb-title').textContent='❌ 答案不对'
-    document.getElementById('fb-msg').textContent=`你的答案：${inp}。让我们来找找哪步出错了👇`
-    if(!showingDiag){showingDiag=true;stats.hints++;if(!stats.wrong.includes(curProb.type))stats.wrong.push(curProb.type);showDiag()}
+function selectOpt(idx){
+  const p=currentProbs[probIdx];
+  const btns=$('opts').querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);$('hint-btn').style.display='none';$('hint-area').style.display='none';
+  const ok=idx===p.correct;
+  btns[idx].classList.add(ok?'correct':'wrong');
+  if(!ok)btns[p.correct].classList.add('reveal');
+  const fb=$('feedback');
+  fb.style.display='block';fb.className='feedback '+(ok?'ok':'err');
+  fb.innerHTML=ok?'✅ 回答正确！':'❌ 错误。正确答案：'+p.opts[p.correct];
+  $('steps-reveal').style.display='block';
+  $('steps-reveal').innerHTML=`<div class="steps-area"><strong>解题步骤：</strong>${p.steps.map(s=>`<p>• ${s}</p>`).join('')}</div>`;
+  let ae=answers.find(x=>x.unitId===units[unitIdx].id);
+  if(!ae){ae={unitId:units[unitIdx].id,unitTitle:units[unitIdx].title,correct:0,total:0};answers.push(ae);}
+  ae.total++;if(ok)ae.correct++;
+  if(!ok){
+    wrongBook.push({id:Date.now()+Math.random(),unitId:units[unitIdx].id,unitTitle:units[unitIdx].title,
+      q:p.q,opts:p.opts,correct:p.correct,selected:idx,steps:p.steps,formula:p.formula,
+      timestamp:Date.now()});
+    saveWB();
   }
+  const actions=$('quiz-actions');actions.style.display='block';
+  const isLast=probIdx>=2&&unitIdx>=units.length-1;
+  actions.innerHTML=`<button class="btn btn-primary" onclick="nextProb()">${isLast?'查看总结 →':'下一题 →'}</button>`;
 }
 
-function showDiag(){
-  diagStep=0; document.getElementById('diag-box').style.display='block'; renderDiag()
-}
-function renderDiag(){
-  const ds=curProb.diag
-  if(diagStep>=ds.length){
-    document.getElementById('diag-box').innerHTML=`<h3>🔍 诊断完成！完整解题：</h3><ol class="solution-steps">${curProb.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p style="margin-top:10px;color:#555">公式：<b>${curProb.formula}</b></p>`
-    showSim(); document.getElementById('next-btn').style.display='block'; return
-  }
-  const st=ds[diagStep]
-  document.getElementById('diag-box').innerHTML=`<h3>🔍 找找哪里出错（${diagStep+1}/${ds.length}）</h3>
-  <div class="diag-question"><p>${st.q}</p><div class="diag-options">${st.opts.map((o,i)=>`<button class="diag-opt" onclick="selDiag(${i},${st.c})">${o}</button>`).join('')}</div></div>`
-}
-function selDiag(idx,correct){
-  document.querySelectorAll('.diag-opt').forEach(b=>b.disabled=true)
-  document.querySelectorAll('.diag-opt')[idx].classList.add(idx===correct?'selected-correct':'selected-wrong')
-  document.querySelectorAll('.diag-opt')[correct].classList.add('selected-correct')
-  setTimeout(()=>{diagStep++;renderDiag()},700)
+function showHint(){
+  const p=currentProbs[probIdx];const ha=$('hint-area');ha.style.display='block';
+  if(hintStep<p.steps.length){ha.innerHTML=`<strong>提示 ${hintStep+1}/${p.steps.length}：</strong> ${p.steps[hintStep]}`;hintStep++;}
+  else ha.innerHTML='<strong>已显示全部解题步骤！</strong>';
 }
 
-function showSocratic(){
-  if(showingSoc)return; showingSoc=true; stats.socratic++
-  if(!stats.wrong.includes(curProb.type))stats.wrong.push(curProb.type)
-  document.getElementById('diag-box').style.display='none'
-  const box=document.getElementById('soc-box'); box.style.display='block'
-  socStep=0; renderSoc()
+function nextProb(){
+  probIdx++;
+  if(probIdx>=3){
+    unitIdx++;
+    if(unitIdx>=units.length)showSummary();
+    else{phase='kn';$('quiz-panel').style.display='none';$('kn-panel').style.display='block';showKN();}
+  }else showProb();
 }
 
-function getSocQ(){
-  const p=curProb
-  return [
-    {q:'这道题考的是什么形状（长方体还是正方体）？',h:'仔细读题找关键词'},
-    {q:`这道题用到的公式是什么？`,h:p.formula},
-    {q:'题目中已知的数据有哪些？列出来。',h:p.steps[0]},
-    {q:'把数据代入公式，第一步算什么？',h:p.steps[1]||p.steps[0]},
-    {q:'完整算下来，最终答案是多少？',h:`答案：${p.ans}`}
-  ]
-}
-
-function renderSoc(){
-  const qs=getSocQ()
-  if(socStep>=qs.length){
-    document.getElementById('soc-box').innerHTML=`<h3>🌟 你一步步推导出来了！</h3>
-    <div class="soc-bubble">完整解题：<ol style="margin-top:8px;padding-left:18px">${curProb.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`
-    showSim(); document.getElementById('next-btn').style.display='block'; return
-  }
-  const q=qs[socStep]
-  document.getElementById('soc-box').innerHTML=`<h3>💭 引导提问（${socStep+1}/${qs.length}）</h3>
-  <div class="soc-bubble">${q.q}</div>
-  <input class="soc-input" id="soc-inp" type="text" placeholder="输入你的想法...">
-  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-    <button class="soc-next" onclick="submitSoc()">回答</button>
-    <button class="soc-next" style="background:#78909c" onclick="document.getElementById('soc-hint').style.display='block'">提示</button>
-  </div>
-  <div id="soc-hint" style="margin-top:8px;display:none;color:#6a1b9a;font-weight:bold">提示：${q.h}</div>`
-}
-function submitSoc(){
-  const v=document.getElementById('soc-inp').value.trim();if(!v){alert('请输入');return}
-  const qs=getSocQ(),hint=qs[socStep].h
-  const box=document.getElementById('soc-box'),prev=box.innerHTML
-  const r=['很好！','正确！','棒极了！','对的！','继续！']
-  box.innerHTML=prev+`<div class="soc-bubble" style="background:#f3e5f5">${r[socStep%r.length]} 参考：<b>${hint}</b></div>`
-  socStep++; setTimeout(()=>renderSoc(),500)
-}
-
-function showSim(){
-  const def=probList[curIdx],sim=def.gen()
-  document.getElementById('similar-box').style.display='block'
-  document.getElementById('similar-q').textContent='📝 同类练习：'+sim.q
-  document.getElementById('similar-box')._ans=sim.ans
-  document.getElementById('similar-box')._steps=sim.steps
-  document.getElementById('sim-input').value=''
-  document.getElementById('sim-feedback').innerHTML=''
-}
-function checkSimilar(){
-  const box=document.getElementById('similar-box')
-  const inp=document.getElementById('sim-input').value.trim()
-  const nums=norm(box._ans).split(',')
-  const ok=nums.every(n=>norm(inp).includes(n))
-  document.getElementById('sim-feedback').innerHTML=ok
-    ?`<span style="color:#4caf50;font-weight:bold">✅ 正确！掌握了！</span>`
-    :`<span style="color:#f44336">❌ 不对。解题：</span><ol style="margin:6px 0 0 18px">${box._steps.map(s=>`<li>${s}</li>`).join('')}</ol>`
-}
-
-function nextQuestion(){curIdx++;loadQ()}
-function skipQuestion(){curIdx++;loadQ()}
-
+// ── Summary ───────────────────────────────────────────────────────────────────
 function showSummary(){
-  const total=probList.length,rate=total?Math.round(stats.correct/total*100):0
-  let stars='⭐'
-  if(rate>=90)stars='⭐⭐⭐⭐⭐'
-  else if(rate>=75)stars='⭐⭐⭐⭐'
-  else if(rate>=60)stars='⭐⭐⭐'
-  else if(rate>=40)stars='⭐⭐'
-  document.getElementById('sum-stars').textContent=stars
-  document.getElementById('s-total').textContent=total+'题'
-  document.getElementById('s-correct').textContent=stats.correct+'题'
-  document.getElementById('s-hint').textContent=stats.hints+'次'
-  document.getElementById('s-soc').textContent=stats.socratic+'次'
-  document.getElementById('s-rate').textContent=rate+'%'
-  const wk=document.getElementById('weak-section')
-  if(stats.wrong.length>0){
-    wk.style.display='block'
-    document.getElementById('weak-list').innerHTML=stats.wrong.map(w=>`<li>${w}</li>`).join('')
-  } else wk.style.display='none'
-  showScreen('summary')
+  showScreen('summary');
+  const total=answers.reduce((s,a)=>s+a.total,0);
+  const corr=answers.reduce((s,a)=>s+a.correct,0);
+  const pct=total?Math.round(corr/total*100):0;
+  const col=pct>=80?'var(--green)':pct>=60?'var(--orange)':'var(--red)';
+  $('summary-overall').innerHTML=`<div style="font-size:2.5em;font-weight:bold;color:${col}">${pct}%</div>
+    <div style="color:var(--muted);margin:4px">${corr}/${total} 题答对</div>
+    <div style="margin-top:8px;font-size:1.1em">${pct>=80?'🎉 优秀！':pct>=60?'💪 继续加油！':'📚 需要加强练习！'}</div>`;
+  let html='<h3 style="margin:14px 0 10px;color:var(--text)">各知识点掌握情况：</h3>';
+  const weak=[];
+  answers.forEach(a=>{
+    const p=Math.round(a.correct/a.total*100);
+    const c=p>=67?'var(--green)':p>=34?'var(--orange)':'var(--red)';
+    if(p<67)weak.push(a.unitTitle);
+    html+=`<div class="mastery-row">
+      <div style="width:130px;font-size:.82em;overflow:hidden;white-space:nowrap">${a.unitTitle.substring(0,14)}</div>
+      <div class="mastery-bar-wrap"><div class="mastery-bar" style="width:${p}%;background:${c}"></div></div>
+      <div class="mastery-pct" style="color:${c}">${p}%</div>
+      <div style="font-size:.8em;color:var(--red);width:24px">${p<67?'⚠️':''}</div>
+    </div>`;
+  });
+  if(weak.length)html+=`<div class="tip-box" style="margin-top:12px">📌 需重点复习：${weak.join('、')}</div>`;
+  $('summary-units').innerHTML=html;
 }
+
+// ── Wrong Book ────────────────────────────────────────────────────────────────
+function showWrongBook(){
+  prevScreen=document.querySelector('.screen.active')?.id||'home';
+  loadWB();showScreen('wrongbook');renderWB();
+}
+
+function renderWB(){
+  const list=$('wb-list'),empty=$('wb-empty');
+  if(!wrongBook.length){list.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const sorted=[...wrongBook].reverse();
+  list.innerHTML=sorted.map((e,i)=>{
+    const d=new Date(e.timestamp).toLocaleDateString('zh-CN');
+    return`<div class="wb-entry">
+      <div class="unit-tag">${e.unitTitle} · ${d}</div>
+      <div class="wb-q">${e.q}</div>
+      <div style="font-size:.85em;color:var(--red);margin:3px 0">我的答案：${e.opts[e.selected]} &nbsp;|&nbsp; 正确：${e.opts[e.correct]}</div>
+      <div class="wb-actions">
+        <button class="btn btn-sm btn-outline" onclick="toggleDetail(${i})">查看讲解</button>
+        <button class="btn btn-sm btn-green" onclick="doSimilar(${i})">做类似题</button>
+        <button class="btn btn-sm" style="background:#ecf0f1;color:#666" onclick="deleteWB(${i})">删除</button>
+      </div>
+      <div class="wb-detail" id="wbd-${i}">
+        <div class="steps-area"><strong>解题步骤：</strong>${e.steps.map(s=>`<p>• ${s}</p>`).join('')}</div>
+        <div class="formula-box" style="margin-top:6px">公式：${e.formula}</div>
+        <div id="sim-${i}"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDetail(i){$(`wbd-${i}`).classList.toggle('open');}
+
+function deleteWB(i){
+  const entry=[...wrongBook].reverse()[i];
+  wrongBook=wrongBook.filter(e=>e.id!==entry.id);
+  saveWB();renderWB();
+}
+
+function doSimilar(i){
+  const entry=[...wrongBook].reverse()[i];
+  const unit=[...SA_UNITS,...VOL_UNITS].find(u=>u.id===entry.unitId);
+  if(!unit){$(`sim-${i}`).innerHTML='<p style="color:var(--red);margin-top:8px">找不到对应题型</p>';return;}
+  const p=unit.genProb();
+  const det=$(`wbd-${i}`);if(!det.classList.contains('open'))det.classList.add('open');
+  $(`sim-${i}`).innerHTML=`<div style="margin-top:12px;padding:12px;background:#f0f8ff;border-radius:8px;border:1px solid #bee3f8">
+    <strong>类似练习题：</strong>
+    <p style="margin:8px 0">${p.q}</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${p.opts.map((o,oi)=>`<button class="opt-btn" onclick="checkSim(this,${oi},${p.correct},'simfb-${i}')">${o}</button>`).join('')}
+    </div>
+    <div id="simfb-${i}" style="margin-top:6px"></div>
+    <div class="steps-area" style="margin-top:8px;display:none" id="simsteps-${i}"><strong>步骤：</strong>${p.steps.map(s=>`<p>• ${s}</p>`).join('')}</div>
+  </div>`;
+}
+
+function checkSim(btn,sel,corr,fbId){
+  const grid=btn.parentElement;
+  grid.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  const ok=sel===corr;
+  btn.classList.add(ok?'correct':'wrong');
+  if(!ok)grid.querySelectorAll('.opt-btn')[corr].classList.add('reveal');
+  $(fbId).innerHTML=ok?'<span style="color:var(--green)">✅ 正确！</span>':'<span style="color:var(--red)">❌ 错误，请看解题步骤</span>';
+  const sid=fbId.replace('simfb-','simsteps-');if($(sid))$(sid).style.display='block';
+}
+
+function backFromWB(){
+  showScreen(prevScreen||'home');
+}
+
+// ── PDF Export ────────────────────────────────────────────────────────────────
+function exportPDF(){
+  if(!wrongBook.length){alert('错题本为空！');return;}
+  $('pdf-area').innerHTML=`<h1 style="text-align:center;margin-bottom:16px">错题本 · 长方体与正方体</h1>
+    <p style="text-align:center;color:#666;margin-bottom:20px">共${wrongBook.length}道错题 · ${new Date().toLocaleDateString('zh-CN')}</p>
+    ${wrongBook.map((e,i)=>`<div class="pdf-entry">
+      <h4>${i+1}. [${e.unitTitle}]　${e.q}</h4>
+      <ul class="pdf-opts">${e.opts.map((o,oi)=>`<li style="${oi===e.correct?'font-weight:bold':'color:#666'}">${o}${oi===e.correct?' ✓':''}</li>`).join('')}</ul>
+      <div style="margin:4px 0;color:${e.selected===e.correct?'#27ae60':'#e74c3c'}">我的答案：${e.opts[e.selected]}（${e.selected===e.correct?'正确':'错误'}）</div>
+      <div class="pdf-steps"><strong>解题步骤：</strong><br>${e.steps.join('<br>')}　　公式：${e.formula}</div>
+    </div>`).join('')}`;
+  setTimeout(()=>window.print(),150);
+}
+
+// ── Navigation & Init ─────────────────────────────────────────────────────────
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function goHome(){showScreen('home');updateWBCount();}
+
+loadWB();
 </script>
 </body>
 </html>
