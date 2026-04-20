@@ -15,13 +15,33 @@ h2{color:var(--blue);font-size:1.2em;margin-bottom:8px}
 .btn{display:inline-block;padding:10px 20px;border:none;border-radius:8px;font-size:1em;cursor:pointer;font-family:inherit;transition:.2s}
 .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#357abd}
 .btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
 .btn-outline{background:#fff;border:2px solid var(--blue);color:var(--blue)}
 .btn-sm{padding:6px 14px;font-size:.9em}
+/* Login */
+.user-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:450px){.user-grid{grid-template-columns:repeat(2,1fr)}}
+.user-card{background:var(--card);border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:.2s;position:relative}
+.user-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.user-card .avatar{font-size:2.8em;margin-bottom:6px}
+.user-card .uname{font-size:.95em;font-weight:bold;word-break:break-all}
+.user-card .ustats{font-size:.75em;color:var(--muted);margin-top:3px}
+.user-card .del-btn{position:absolute;top:4px;right:6px;font-size:.75em;color:#ccc;cursor:pointer;line-height:1}
+.user-card .del-btn:hover{color:var(--red)}
+.name-input{width:100%;padding:10px 12px;border:2px solid #d0d7e0;border-radius:8px;font-size:1em;font-family:inherit;margin-bottom:10px;outline:none;transition:.2s}
+.name-input:focus{border-color:var(--blue)}
+/* Home */
 .mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
 @media(max-width:500px){.mode-grid{grid-template-columns:1fr}}
 .mode-card{background:var(--card);border-radius:12px;padding:20px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:.2s}
 .mode-card:hover{border-color:var(--blue);transform:translateY(-2px)}
 .mode-card .icon{font-size:2.5em;margin-bottom:8px}
+.user-bar{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.user-bar .avatar-sm{font-size:1.6em}
+.user-bar .info{flex:1;min-width:0}
+.user-bar .info .uname{font-weight:bold;font-size:.95em}
+.user-bar .info .ustats{font-size:.8em;color:var(--muted);margin-top:1px}
+/* KN / Quiz */
 .kn-badge{display:inline-block;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:.8em;margin-bottom:8px}
 .formula-box{background:#e8f4fd;border-left:4px solid var(--blue);padding:10px 14px;margin:8px 0;border-radius:0 8px 8px 0;font-size:1.05em;font-family:monospace}
 .point-list{padding-left:18px}
@@ -44,18 +64,28 @@ h2{color:var(--blue);font-size:1.2em;margin-bottom:8px}
 .steps-area p{margin:3px 0}
 .hint-area{background:#fff9e6;border-radius:8px;padding:10px;margin:8px 0;font-size:.9em}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+/* Wrong book */
 .wb-entry{border-left:4px solid var(--red);background:#fff;border-radius:0 10px 10px 0;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .wb-entry .unit-tag{font-size:.8em;color:var(--muted);margin-bottom:4px}
 .wb-entry .wb-q{font-size:.95em;margin:4px 0}
 .wb-detail{display:none;margin-top:8px;border-top:1px solid #eee;padding-top:8px}
 .wb-detail.open{display:block}
 .wb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* Summary & Progress */
 .mastery-row{display:flex;align-items:center;gap:8px;margin:8px 0}
 .mastery-bar-wrap{flex:1;background:#e0e0e0;border-radius:20px;height:12px}
 .mastery-bar{height:12px;border-radius:20px}
 .mastery-pct{width:40px;text-align:right;font-size:.9em;font-weight:bold}
+.session-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:.9em}
+.session-row:last-child{border-bottom:none}
+.session-score{font-weight:bold;min-width:50px;text-align:right}
+.stat-box{background:#f8f9fa;border-radius:10px;padding:12px;text-align:center;flex:1}
+.stat-box .val{font-size:1.8em;font-weight:bold;color:var(--blue)}
+.stat-box .lbl{font-size:.8em;color:var(--muted);margin-top:2px}
+/* Fade */
 .fade-in{animation:fadeIn .3s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* PDF */
 #pdf-area{display:none}
 @media print{
   body>*{display:none!important}
@@ -70,12 +100,37 @@ h2{color:var(--blue);font-size:1.2em;margin-bottom:8px}
 </head>
 <body>
 
-<!-- Home -->
-<div id="home" class="screen active">
-  <div style="text-align:center;padding:30px 0 20px">
+<!-- Login -->
+<div id="login" class="screen active">
+  <div style="text-align:center;padding:30px 0 16px">
     <div style="font-size:3em">📐</div>
     <h1>长方体与正方体</h1>
-    <p style="color:var(--muted);margin:4px 0 20px">五年级数学 · 表面积与体积</p>
+    <p style="color:var(--muted);margin:4px 0 20px">五年级数学 · 请选择学生</p>
+  </div>
+  <div id="user-grid" class="user-grid"></div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="btn btn-primary" onclick="showNewUserForm()">＋ 新建学生</button>
+  </div>
+  <div id="new-user-form" class="card" style="display:none;margin-top:16px">
+    <h3 style="margin-bottom:10px;color:var(--text)">新建学生</h3>
+    <input id="new-user-input" class="name-input" type="text" placeholder="输入姓名（如：小明）" maxlength="10"
+      onkeydown="if(event.key==='Enter')createUser()">
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn btn-outline" onclick="$('new-user-form').style.display='none'">取消</button>
+      <button class="btn btn-primary" onclick="createUser()">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- Home -->
+<div id="home" class="screen">
+  <div class="user-bar">
+    <div class="avatar-sm" id="home-avatar">🐼</div>
+    <div class="info">
+      <div class="uname" id="home-uname"></div>
+      <div class="ustats" id="home-ustats"></div>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="switchUser()">切换</button>
   </div>
   <div class="mode-grid">
     <div class="mode-card" onclick="startMode('sa')">
@@ -94,8 +149,9 @@ h2{color:var(--blue);font-size:1.2em;margin-bottom:8px}
       <p style="font-size:.85em;color:var(--muted);margin-top:4px">全部混合 · 42题</p>
     </div>
   </div>
-  <div style="text-align:center;margin-top:16px">
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
     <button class="btn btn-outline btn-sm" onclick="showWrongBook()">📖 错题本 <span id="wb-count"></span></button>
+    <button class="btn btn-outline btn-sm" onclick="showProgress()">📊 我的进度</button>
   </div>
 </div>
 
@@ -138,15 +194,33 @@ h2{color:var(--blue);font-size:1.2em;margin-bottom:8px}
 <div id="summary" class="screen">
   <div class="topbar">
     <button class="btn btn-outline btn-sm" onclick="goHome()">← 首页</button>
-    <h2 style="flex:1;text-align:center;font-size:1.1em">🎯 练习总结</h2>
+    <h2 style="flex:1;text-align:center;font-size:1.1em">🎯 本次总结</h2>
   </div>
   <div class="card fade-in">
     <div id="summary-overall" style="text-align:center;margin:12px 0"></div>
     <div id="summary-units"></div>
     <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-outline" onclick="showWrongBook()">查看错题本</button>
+      <button class="btn btn-outline" onclick="showProgress()">查看历史进度</button>
       <button class="btn btn-primary" onclick="goHome()">再练一次</button>
     </div>
+  </div>
+</div>
+
+<!-- Progress -->
+<div id="progress" class="screen">
+  <div class="topbar">
+    <button class="btn btn-outline btn-sm" onclick="goHome()">← 首页</button>
+    <h2 style="flex:1;text-align:center;font-size:1.1em">📊 <span id="prog-uname"></span> 的进度</h2>
+  </div>
+  <div class="card fade-in" id="prog-overview"></div>
+  <div class="card fade-in" id="prog-sessions-card" style="display:none">
+    <h3 style="margin-bottom:10px">最近练习记录</h3>
+    <div id="prog-sessions"></div>
+  </div>
+  <div class="card fade-in" id="prog-units-card" style="display:none">
+    <h3 style="margin-bottom:10px">各知识点掌握情况（累计）</h3>
+    <div id="prog-units"></div>
   </div>
 </div>
 
@@ -181,6 +255,100 @@ function makeOpts(correct, w1, w2, w3) {
   for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
   return {opts:all.map((x,i)=>['A','B','C','D'][i]+'. '+x.v), correct:all.findIndex(x=>x.c)};
 }
+
+// ── User / Auth ───────────────────────────────────────────────────────────────
+const AVATARS=['🐼','🐸','🐯','🦊','🐻','🐨','🦁','🐧','🦋','🐬','🦄','🐙'];
+let currentUser='';
+
+function getUsers(){try{return JSON.parse(localStorage.getItem('mathUsers')||'[]');}catch(e){return[];}}
+function saveUsers(u){localStorage.setItem('mathUsers',JSON.stringify(u));}
+
+function getUserProgress(name){
+  try{return JSON.parse(localStorage.getItem('mathProgress_'+name)||'{"sessions":[],"units":{}}');}
+  catch(e){return{sessions:[],units:{}};}
+}
+function saveUserProgress(name,prog){localStorage.setItem('mathProgress_'+name,JSON.stringify(prog));}
+
+function userAvatar(name){const u=getUsers();const i=u.indexOf(name);return AVATARS[i<0?0:i%AVATARS.length];}
+
+function renderUserGrid(){
+  const users=getUsers();
+  const grid=$('user-grid');
+  if(!users.length){
+    grid.innerHTML='<p style="text-align:center;color:var(--muted);grid-column:1/-1;padding:20px">还没有学生账户，请点击下方按钮新建</p>';
+    return;
+  }
+  grid.innerHTML=users.map((u,i)=>{
+    const prog=getUserProgress(u);
+    const tot=prog.sessions.reduce((s,x)=>s+x.total,0);
+    const cor=prog.sessions.reduce((s,x)=>s+x.correct,0);
+    const pct=tot?Math.round(cor/tot*100)+'%':'未做题';
+    const wb=JSON.parse(localStorage.getItem('mathWrongBook_'+u)||'[]').length;
+    return`<div class="user-card" onclick="loginAs('${u}')">
+      <span class="del-btn" onclick="event.stopPropagation();deleteUser('${u}')" title="删除">✕</span>
+      <div class="avatar">${AVATARS[i%AVATARS.length]}</div>
+      <div class="uname">${u}</div>
+      <div class="ustats">正确率 ${pct}</div>
+      <div class="ustats">错题 ${wb} 条</div>
+    </div>`;
+  }).join('');
+}
+
+function showNewUserForm(){
+  $('new-user-form').style.display='block';
+  setTimeout(()=>$('new-user-input').focus(),50);
+}
+
+function createUser(){
+  const name=$('new-user-input').value.trim();
+  if(!name){alert('请输入姓名');return;}
+  const users=getUsers();
+  if(users.includes(name)){alert('该名字已存在，请换一个');return;}
+  users.push(name);
+  saveUsers(users);
+  $('new-user-input').value='';
+  $('new-user-form').style.display='none';
+  loginAs(name);
+}
+
+function deleteUser(name){
+  if(!confirm(`确定删除「${name}」的所有数据吗？此操作不可撤销。`))return;
+  const users=getUsers().filter(u=>u!==name);
+  saveUsers(users);
+  localStorage.removeItem('mathWrongBook_'+name);
+  localStorage.removeItem('mathProgress_'+name);
+  renderUserGrid();
+}
+
+function loginAs(name){
+  currentUser=name;
+  loadWB();
+  showScreen('home');
+  updateHomeUser();
+}
+
+function updateHomeUser(){
+  const prog=getUserProgress(currentUser);
+  const tot=prog.sessions.reduce((s,x)=>s+x.total,0);
+  const cor=prog.sessions.reduce((s,x)=>s+x.correct,0);
+  $('home-avatar').textContent=userAvatar(currentUser);
+  $('home-uname').textContent=currentUser;
+  if(tot){
+    const pct=Math.round(cor/tot*100);
+    $('home-ustats').textContent=`累计正确率 ${pct}%（${cor}/${tot} 题）· 共 ${prog.sessions.length} 次练习`;
+  } else {
+    $('home-ustats').textContent='还没有做题记录，快来开始吧！';
+  }
+  updateWBCount();
+}
+
+function switchUser(){showScreen('login');renderUserGrid();}
+
+// ── localStorage (namespaced) ─────────────────────────────────────────────────
+let wrongBook=[];
+function loadWB(){try{wrongBook=JSON.parse(localStorage.getItem('mathWrongBook_'+currentUser)||'[]');}catch(e){wrongBook=[];}updateWBCount();}
+function saveWB(){localStorage.setItem('mathWrongBook_'+currentUser,JSON.stringify(wrongBook));updateWBCount();}
+function updateWBCount(){const el=$('wb-count');if(el)el.textContent=wrongBook.length>0?`(${wrongBook.length})`:''; }
 
 // ── SA Units ─────────────────────────────────────────────────────────────────
 const SA_UNITS=[
@@ -388,11 +556,7 @@ const VOL_UNITS=[
 // ── Quiz State ────────────────────────────────────────────────────────────────
 let mode='sa',units=[],unitIdx=0,phase='kn';
 let currentProbs=[],probIdx=0,hintStep=0;
-let answers=[],wrongBook=[],prevScreen='home';
-
-function loadWB(){try{wrongBook=JSON.parse(localStorage.getItem('mathWrongBook')||'[]');}catch(e){wrongBook=[];}updateWBCount();}
-function saveWB(){localStorage.setItem('mathWrongBook',JSON.stringify(wrongBook));updateWBCount();}
-function updateWBCount(){const el=$('wb-count');if(el)el.textContent=wrongBook.length>0?`(${wrongBook.length})`:''; }
+let answers=[],prevScreen='home';
 
 function startMode(m){
   mode=m;
@@ -485,10 +649,21 @@ function showSummary(){
   const corr=answers.reduce((s,a)=>s+a.correct,0);
   const pct=total?Math.round(corr/total*100):0;
   const col=pct>=80?'var(--green)':pct>=60?'var(--orange)':'var(--red)';
+
+  // Save to user progress
+  const prog=getUserProgress(currentUser);
+  prog.sessions.push({date:Date.now(),mode,correct:corr,total,pct});
+  answers.forEach(a=>{
+    if(!prog.units[a.unitId])prog.units[a.unitId]={correct:0,total:0};
+    prog.units[a.unitId].correct+=a.correct;
+    prog.units[a.unitId].total+=a.total;
+  });
+  saveUserProgress(currentUser,prog);
+
   $('summary-overall').innerHTML=`<div style="font-size:2.5em;font-weight:bold;color:${col}">${pct}%</div>
     <div style="color:var(--muted);margin:4px">${corr}/${total} 题答对</div>
     <div style="margin-top:8px;font-size:1.1em">${pct>=80?'🎉 优秀！':pct>=60?'💪 继续加油！':'📚 需要加强练习！'}</div>`;
-  let html='<h3 style="margin:14px 0 10px;color:var(--text)">各知识点掌握情况：</h3>';
+  let html='<h3 style="margin:14px 0 10px;color:var(--text)">本次各知识点情况：</h3>';
   const weak=[];
   answers.forEach(a=>{
     const p=Math.round(a.correct/a.total*100);
@@ -503,6 +678,70 @@ function showSummary(){
   });
   if(weak.length)html+=`<div class="tip-box" style="margin-top:12px">📌 需重点复习：${weak.join('、')}</div>`;
   $('summary-units').innerHTML=html;
+}
+
+// ── Progress ──────────────────────────────────────────────────────────────────
+function showProgress(){
+  prevScreen=document.querySelector('.screen.active')?.id||'home';
+  showScreen('progress');
+  $('prog-uname').textContent=currentUser;
+  const prog=getUserProgress(currentUser);
+  const sessions=prog.sessions;
+  const tot=sessions.reduce((s,x)=>s+x.total,0);
+  const cor=sessions.reduce((s,x)=>s+x.correct,0);
+  const best=sessions.length?Math.max(...sessions.map(x=>x.pct||0)):0;
+
+  // Overview
+  $('prog-overview').innerHTML=`
+    <h3 style="margin-bottom:12px">总体概览</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div class="stat-box"><div class="val">${sessions.length}</div><div class="lbl">练习次数</div></div>
+      <div class="stat-box"><div class="val">${tot}</div><div class="lbl">累计做题</div></div>
+      <div class="stat-box"><div class="val">${tot?Math.round(cor/tot*100):0}%</div><div class="lbl">累计正确率</div></div>
+      <div class="stat-box"><div class="val">${best?best+'%':'—'}</div><div class="lbl">最高分</div></div>
+    </div>`;
+
+  // Sessions
+  if(sessions.length){
+    $('prog-sessions-card').style.display='block';
+    const modeLabel={sa:'表面积',vol:'体积',comp:'综合'};
+    const recent=[...sessions].reverse().slice(0,15);
+    $('prog-sessions').innerHTML=recent.map(s=>{
+      const d=new Date(s.date).toLocaleDateString('zh-CN');
+      const col=s.pct>=80?'var(--green)':s.pct>=60?'var(--orange)':'var(--red)';
+      return`<div class="session-row">
+        <div style="color:var(--muted);min-width:72px">${d}</div>
+        <div style="flex:1">${modeLabel[s.mode]||s.mode}</div>
+        <div>${s.correct}/${s.total}</div>
+        <div class="session-score" style="color:${col}">${s.pct}%</div>
+      </div>`;
+    }).join('');
+  } else {
+    $('prog-sessions-card').style.display='none';
+  }
+
+  // Per-unit
+  const allUnits=[...SA_UNITS,...VOL_UNITS];
+  const unitEntries=Object.entries(prog.units);
+  if(unitEntries.length){
+    $('prog-units-card').style.display='block';
+    let html='';
+    allUnits.forEach(u=>{
+      const d=prog.units[u.id];
+      if(!d)return;
+      const p=Math.round(d.correct/d.total*100);
+      const c=p>=67?'var(--green)':p>=34?'var(--orange)':'var(--red)';
+      html+=`<div class="mastery-row">
+        <div style="width:130px;font-size:.82em;overflow:hidden;white-space:nowrap">${u.title.substring(0,14)}</div>
+        <div class="mastery-bar-wrap"><div class="mastery-bar" style="width:${p}%;background:${c}"></div></div>
+        <div class="mastery-pct" style="color:${c}">${p}%</div>
+        <div style="font-size:.75em;color:var(--muted);width:36px">${d.correct}/${d.total}</div>
+      </div>`;
+    });
+    $('prog-units').innerHTML=html;
+  } else {
+    $('prog-units-card').style.display='none';
+  }
 }
 
 // ── Wrong Book ────────────────────────────────────────────────────────────────
@@ -571,15 +810,13 @@ function checkSim(btn,sel,corr,fbId){
   const sid=fbId.replace('simfb-','simsteps-');if($(sid))$(sid).style.display='block';
 }
 
-function backFromWB(){
-  showScreen(prevScreen||'home');
-}
+function backFromWB(){showScreen(prevScreen||'home');}
 
 // ── PDF Export ────────────────────────────────────────────────────────────────
 function exportPDF(){
   if(!wrongBook.length){alert('错题本为空！');return;}
   $('pdf-area').innerHTML=`<h1 style="text-align:center;margin-bottom:16px">错题本 · 长方体与正方体</h1>
-    <p style="text-align:center;color:#666;margin-bottom:20px">共${wrongBook.length}道错题 · ${new Date().toLocaleDateString('zh-CN')}</p>
+    <p style="text-align:center;color:#666;margin-bottom:20px">学生：${currentUser} &nbsp;·&nbsp; 共${wrongBook.length}道错题 &nbsp;·&nbsp; ${new Date().toLocaleDateString('zh-CN')}</p>
     ${wrongBook.map((e,i)=>`<div class="pdf-entry">
       <h4>${i+1}. [${e.unitTitle}]　${e.q}</h4>
       <ul class="pdf-opts">${e.opts.map((o,oi)=>`<li style="${oi===e.correct?'font-weight:bold':'color:#666'}">${o}${oi===e.correct?' ✓':''}</li>`).join('')}</ul>
@@ -589,11 +826,12 @@ function exportPDF(){
   setTimeout(()=>window.print(),150);
 }
 
-// ── Navigation & Init ─────────────────────────────────────────────────────────
+// ── Navigation ────────────────────────────────────────────────────────────────
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
-function goHome(){showScreen('home');updateWBCount();}
+function goHome(){showScreen('home');updateHomeUser();}
 
-loadWB();
+// ── Init ──────────────────────────────────────────────────────────────────────
+renderUserGrid();
 </script>
 </body>
 </html>
